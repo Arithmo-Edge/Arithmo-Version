@@ -148,7 +148,7 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
   if (!root) return;
 
   const rootPath = getRootPath();
-  const faviconHref = `${rootPath}assets/img/favicon.svg`;
+  const faviconHref = `${rootPath}assets/img/favicon.ico`;
   const activeRoute = NAV_ROUTES.find((r) => r.id === activeRouteId) || NAV_ROUTES[0];
 
   const drawerLinksHtml = NAV_ROUTES.map((route) => {

@@ -28,7 +28,7 @@ jobs:
             notices/index.html \
             genesis/index.html \
             vision/index.html \
-            assets/img/favicon.svg \
+            assets/img/favicon.ico \
             assets/css/theme.css \
             assets/js/core/data.js \
             assets/js/core/layout.js \
