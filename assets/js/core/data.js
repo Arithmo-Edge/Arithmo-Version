@@ -8,9 +8,9 @@ export const PORTAL_META = {
   shortBrand: 'Arithmo-Edge',
   portalTitle: 'Arithmo-Edge: Ecosystem Roadmap & Release Notice Portal',
   poweredBy: 'Olympiad Edge',
-  liveBaseUrl: 'https://arithmo-edge.github.io/Ecosystem-Roadmap/',
-  repoUrl: 'https://github.com/Arithmo-Edge/Ecosystem-Roadmap',
-  repoSlug: 'Arithmo-Edge/Ecosystem-Roadmap',
+  liveBaseUrl: 'https://rayaantasnim.github.io/Arithmo-Version/',
+  repoUrl: 'https://github.com/rayaantasnim/Arithmo-Version',
+  repoSlug: 'rayaantasnim/Arithmo-Version',
   futureCanonicalDomain: 'arithmo-edge.com',
   cutoverDateIso: '2027-03-31T00:00:00+06:00',
   bdmoWarmupDateIso: '2026-12-21T18:00:00+06:00',
@@ -643,57 +643,141 @@ export const RELEASES = [
 ];
 
 export const EARLY_BIRD_RULE = {
-  headline: 'Mandatory Cohort Activation Rule',
+  headline: 'Strict Anti-Squatting Activation Gate (2×2 Rule)',
   requirement:
-    'All members across the First 500 cohorts (Founding Singularity 50, Founding Pro 100, and Genesis Wave 500) must participate in at least 2 Rated contests with at least 2 successful solves in each contest to unlock their permanent founding badge and free tier reward.',
+    'Simply registering an account does NOT lock in a scarce early-bird seat. To prevent bot squatting, every user in the First 500 Cohorts (Founding Singularity 50, Founding Pro 100, and Genesis Wave 500) must participate in at least 2 Rated contests AND achieve at least 2 successful solves in each of those 2 contests before their permanent profile badge and free subscription tier activate.',
   minContests: 2,
   minSolvesPerContest: 2,
-  eligibleStartingWith: 'V2.0 BdMO Warm-Up (Dec 21, 2026)',
-  deadlineWindow: 'Prior to Series 5 Cutover (March 31, 2027)',
+  eligibleStartingWith: 'V1.0 / V2.0 Rated Rounds (Dec 16–21, 2026 onward)',
+  deadlineWindow: 'Prior to March 31, 2027 Custom .com Cutover',
 };
 
 export const EARLY_BIRD_COHORTS = [
   {
     id: 'singularity-50',
+    cohortLabel: 'Cohort 01',
     name: 'Founding Singularity 50',
-    ranks: 'Slots #001 – #050',
+    ranks: 'First 50 Qualifying @handles (#01–#50)',
     capacity: 50,
     accent: 'cyan',
-    activationRule: '2 Rated Contests · >= 2 Solves Each',
+    activationRule: '>= 2 Rated Contests & >= 2 Successful Solves Each',
+    badgeName: 'Founding Singularity 50',
+    tierReward: '3 Months FREE Singularity ($12.99/mo value)',
     reward:
-      'Permanent Singularity 50 profile badge, highest priority Founding Pro free-tier grant, and immutable genesis ledger entry.',
+      'Permanent Founding Singularity 50 legacy badge + 3 Months FREE Singularity ($12.99/mo value: unlimited 2x AI, 150/mo Shadow Bots, unlimited duels & private rooms).',
   },
   {
     id: 'founding-pro-100',
+    cohortLabel: 'Cohort 02',
     name: 'Founding Pro 100',
-    ranks: 'Slots #051 – #150',
+    ranks: 'Next 100 Qualifying @handles (#51–#150)',
     capacity: 100,
     accent: 'violet',
-    activationRule: '2 Rated Contests · >= 2 Solves Each',
+    activationRule: '>= 2 Rated Contests & >= 2 Successful Solves Each',
+    badgeName: 'Founding Pro 100',
+    tierReward: '3 Months FREE Pro ($5.99/mo value)',
     reward:
-      'Founding Pro 100 verification badge, extended PAYG starter credits upon V5.0 launch, and early beta access.',
+      'Permanent Founding Pro 100 legacy badge + 3 Months FREE Pro ($5.99/mo value: 150 monthly AI queries, 50/mo unbounded Shadow Bots, 20 daily duels & V10.3 Smart Mistake Deck).',
   },
   {
     id: 'genesis-wave-500',
+    cohortLabel: 'Cohort 03',
     name: 'Genesis Wave 500',
-    ranks: 'Slots #151 – #500',
+    ranks: 'Next 350 Qualifying @handles (#151–#500)',
     capacity: 350,
     accent: 'emerald',
-    activationRule: '2 Rated Contests · >= 2 Solves Each',
+    activationRule: '>= 2 Rated Contests & >= 2 Successful Solves Each',
+    badgeName: 'Genesis Wave 500',
+    tierReward: '1 Month FREE Plus ($2.99/mo value)',
     reward:
-      'Genesis Wave 500 pioneer badge, unlocked free-tier reward bundle, and verified referral multiplier eligibility.',
+      'Permanent Genesis Wave 500 legacy badge + 1 Month FREE Plus ($2.99/mo value).',
   },
   {
-    id: 'referral-protocol',
-    name: 'Verified Referral Protocol',
-    ranks: 'V3.2 Ledger Sync',
-    capacity: 500,
+    id: 'founding-academies-5',
+    cohortLabel: 'Cohort 04',
+    name: 'First 5 Founding Academies',
+    ranks: 'First 5 KYB-Verified Academies',
+    capacity: 5,
     accent: 'amber',
-    activationRule: 'Referrer & Referee Must Both Complete Qualification',
+    activationRule: 'Pass Pop-Up KYB Institutional Verification',
+    badgeName: 'Founding Academy Partner',
+    tierReward: '25% OFF for 3 Months',
     reward:
-      'Referral credits vest only after the referred competitor completes their first rated solve checkpoint, preventing empty-account farming.',
+      '25% OFF for 3 Months across Academy General ($29.99), Premium ($49.99), Supreme ($79.99), or Enterprise tiers after passing Pop-Up KYB verification.',
   },
 ];
+
+export const LEGACY_MEDALS = [
+  {
+    id: 'pioneer-contestant',
+    name: 'Pioneer Contestant',
+    accent: 'cyan',
+    category: 'Historic Event Medal · GitHub-Style ×N Stacking',
+    criteria: 'Participating in Arithmo-Edge’s historic 1st rated contest.',
+  },
+  {
+    id: 'harbinger-champion',
+    name: 'Harbinger Champion',
+    accent: 'amber',
+    category: 'Podium Medal · Top 3',
+    criteria: 'Top 3 finishers in Arithmo-Edge’s historic 1st rated contest.',
+  },
+  {
+    id: 'bdmo-vanguard',
+    name: 'BdMO Vanguard & BdMO Warm-Up Medalist',
+    accent: 'cyan',
+    category: 'Championship Medal · Dec 21–22, 2026',
+    criteria: 'Competing and placing in the inaugural Dec 21–22, 2026 BdMO Warm-Up Championship across Primary, Junior, Secondary, or Higher Secondary divisions.',
+  },
+  {
+    id: 'first-blood-bug-hunter',
+    name: 'First Blood / Alpha Bug Hunter',
+    accent: 'emerald',
+    category: 'Security & Integrity Medal + $0.99 Token Pack',
+    criteria: 'Reporting verified bugs within the first 15 days of launch, awarded alongside a $0.99 token pack.',
+  },
+  {
+    id: 'gauntlet-pioneer',
+    name: 'Gauntlet Pioneer',
+    accent: 'amber',
+    category: 'Mega Event Medal · Feb 2027',
+    criteria: 'Competing in the inaugural Feb 2027 Sunday Mega #01: The Infinite Gauntlet (60-minute zero-dashboard AI speed-run).',
+  },
+  {
+    id: 'genesis-patron',
+    name: 'Genesis Patron',
+    accent: 'violet',
+    category: 'Early Supporter · First 100 Paid Subscribers',
+    criteria: 'Awarded permanently to the first 100 paid subscribers across Plus ($2.99), Pro ($5.99), or Singularity ($12.99).',
+  },
+  {
+    id: 'custom-friend-badge',
+    name: 'Custom Friend Badge Gifts',
+    accent: 'violet',
+    category: '$1.99 (Free for Pro / Singularity)',
+    criteria: 'Gift a custom profile badge to a peer ($1.99, or Free for Pro/Singularity members) — strictly capped at 1 lifetime custom badge per friend.',
+  },
+];
+
+export const REFERRAL_PROTOCOL = {
+  title: 'Verified Referral Milestone (+$2.00 Arithmo Wallet Credit)',
+  summary:
+    'Invite 3 friends — once all 3 verify Gmail SSO and complete at least 1 rated contest or guest duel, +$2.00 closed-loop Arithmo Wallet credit posts automatically.',
+  steps: [
+    'Share your verified @handle referral link across study groups or peer circles.',
+    'Each of the 3 invited friends signs in via verified Gmail SSO.',
+    'Each referred friend completes at least 1 rated contest or guest duel.',
+    '+$2.00 closed-loop Arithmo Wallet credit posts automatically for PAYG packs or subscriptions.',
+  ],
+};
+
+export const DOMAIN_CUTOVER = {
+  cutoverDate: 'March 31, 2027 (V10.0 – V10.3)',
+  githubPagesPromise:
+    'All 14 arithmo-edge.github.io portals remain permanently live forever with zero broken bookmarks.',
+  productionSync:
+    'The canonical custom .com production domain activates on March 31, 2027, synchronizing all Firebase Auth sessions, ELO ledgers, and early-bird perks seamlessly via Arithmo-Core-SDK.',
+};
 
 export const RELEASE_NOTICES = [
   {

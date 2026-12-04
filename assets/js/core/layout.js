@@ -314,7 +314,7 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
 
         <div class="ae-footer-bottom">
           <span>&copy; 2026–2027 Arithmo-Edge · Powered by ${escapeHtml(PORTAL_META.poweredBy)}</span>
-          <span class="mono-tabular">Staging: arithmo-edge.github.io/Ecosystem-Roadmap &middot; .com Cutover: March 31, 2027</span>
+          <span class="mono-tabular">Staging: rayaantasnim.github.io/Arithmo-Version &middot; .com Cutover: March 31, 2027</span>
         </div>
       </div>
     </footer>

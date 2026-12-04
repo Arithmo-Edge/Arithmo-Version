@@ -158,7 +158,7 @@ function renderHomeContent() {
       <div class="ae-hero-meta">
         <span>Co-Founders: ${escapeHtml(PORTAL_META.cofounders[0].name)} (${escapeHtml(PORTAL_META.cofounders[0].handle)}) &amp; ${escapeHtml(PORTAL_META.cofounders[1].name)} (${escapeHtml(PORTAL_META.cofounders[1].handle)})</span>
         <span aria-hidden="true">&middot;</span>
-        <span>Staging: arithmo-edge.github.io/Ecosystem-Roadmap</span>
+        <span>Staging: rayaantasnim.github.io/Arithmo-Version</span>
       </div>
       <div class="ae-hero-actions">
         <a href="${escapeHtml(resolveRoute('rollout/'))}" class="ae-btn-primary">Explore V0&ndash;V11 Rollout</a>

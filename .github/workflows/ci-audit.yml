@@ -71,11 +71,11 @@ jobs:
             }
             const sitemap = fs.readFileSync("sitemap.xml", "utf8");
             const expected = [
-              "https://arithmo-edge.github.io/Ecosystem-Roadmap/",
-              "https://arithmo-edge.github.io/Ecosystem-Roadmap/rollout/",
-              "https://arithmo-edge.github.io/Ecosystem-Roadmap/notices/",
-              "https://arithmo-edge.github.io/Ecosystem-Roadmap/genesis/",
-              "https://arithmo-edge.github.io/Ecosystem-Roadmap/vision/"
+              "https://rayaantasnim.github.io/Arithmo-Version/",
+              "https://rayaantasnim.github.io/Arithmo-Version/rollout/",
+              "https://rayaantasnim.github.io/Arithmo-Version/notices/",
+              "https://rayaantasnim.github.io/Arithmo-Version/genesis/",
+              "https://rayaantasnim.github.io/Arithmo-Version/vision/"
             ];
             for (const url of expected) {
               if (!sitemap.includes(url)) {
