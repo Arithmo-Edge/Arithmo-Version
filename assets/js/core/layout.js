@@ -97,7 +97,7 @@ function buildSearchIndex() {
       type: rel.series,
       title: `${rel.version} · ${rel.title}`,
       subtitle: `${rel.window} — ${rel.summary}`,
-      href: resolveRoute(`rollout/#${encodeURIComponent(rel.version.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}`),
+      href: resolveRoute(`rollout/#${encodeURIComponent(rel.id)}`),
       keywords: `${rel.version} ${rel.series} ${rel.title} ${rel.window} ${rel.summary} ${rel.deliverables.join(' ')}`.toLowerCase(),
     });
   }

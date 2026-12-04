@@ -911,6 +911,203 @@ h4 {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   Rollout Timeline 2-Column Layout & Sticky Sidebar (Page 02)
+   ========================================================================== */
+.ae-rollout-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding: 36px 0 64px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .ae-rollout-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+.ae-rollout-sidebar {
+  position: static;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 1024px) {
+  .ae-rollout-sidebar {
+    position: sticky;
+    top: 92px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+}
+
+.ae-sidebar-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ae-sidebar-heading {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ae-jump-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ae-jump-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  transition: border-color 160ms var(--ease-out-expo), background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
+}
+
+.ae-jump-link:hover {
+  border-color: var(--border-hairline);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-primary);
+}
+
+.ae-jump-link.is-active {
+  border-color: rgba(0, 240, 255, 0.45);
+  background: rgba(0, 240, 255, 0.08);
+  color: var(--accent-cyan);
+}
+
+.ae-jump-ver {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ae-jump-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ae-rollout-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.ae-version-section {
+  background: rgba(11, 17, 36, 0.62);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 200ms var(--ease-out-expo);
+}
+
+.ae-version-section:hover {
+  border-color: var(--border-strong);
+}
+
+.ae-version-header {
+  padding: 24px 26px 20px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: linear-gradient(125deg, rgba(0, 240, 255, 0.10), rgba(139, 92, 246, 0.08) 55%, rgba(11, 17, 36, 0.85));
+}
+
+.ae-version-header--emerald {
+  background: linear-gradient(125deg, rgba(16, 185, 129, 0.12), rgba(0, 240, 255, 0.07) 55%, rgba(11, 17, 36, 0.85));
+}
+
+.ae-version-header--violet {
+  background: linear-gradient(125deg, rgba(139, 92, 246, 0.14), rgba(0, 240, 255, 0.06) 55%, rgba(11, 17, 36, 0.85));
+}
+
+.ae-version-header--amber {
+  background: linear-gradient(125deg, rgba(245, 158, 11, 0.13), rgba(139, 92, 246, 0.08) 55%, rgba(11, 17, 36, 0.85));
+}
+
+.ae-version-body {
+  padding: 24px 26px;
+}
+
+.ae-version-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.ae-version-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.ae-version-lead {
+  margin: 10px 0 0;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+.ae-checklist {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.ae-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.ae-check-mark {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 /* Responsive Adjustments (320px minimum) */
 @media (max-width: 480px) {
   .ae-container {
@@ -929,6 +1126,11 @@ h4 {
   }
 
   .ae-card {
+    padding: 18px;
+  }
+
+  .ae-version-header,
+  .ae-version-body {
     padding: 18px;
   }
 }

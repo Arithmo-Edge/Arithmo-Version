@@ -1,153 +1,273 @@
-import { RELEASES, SERIES_OVERVIEW } from '../core/data.js';
+import { RELEASES } from '../core/data.js';
 import {
   escapeHtml,
   getAccentClass,
   mountPortalLayout,
-  renderSectionHeading,
 } from '../core/layout.js';
 
 let activeSeriesFilter = 'all';
+let scrollObserver = null;
 
-function slugifyVersion(version) {
-  return version.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const SERIES_FILTER_OPTIONS = [
+  { id: 'all', label: 'All Releases (Phase 0 – V11.0+ · 19 Versions)' },
+  { id: 'phase-0', label: 'Phase 0 (Dec 4 – Dec 15, 2026)' },
+  { id: 'series-1', label: 'Series 1 · V1.0–V1.3 (Dec 16 – Dec 20, 2026)' },
+  { id: 'series-2', label: 'Series 2 · V2.0–V2.2 (Dec 21 – Dec 31, 2026)' },
+  { id: 'series-3', label: 'Series 3 · V3.0–V3.2 (Jan 2027)' },
+  { id: 'series-4', label: 'Series 4 · V4.0–V7.0 (Feb 2027)' },
+  { id: 'series-5', label: 'Series 5 · V8.0–V10.3 (March 2027 Cutover)' },
+  { id: 'horizon', label: 'Horizon · V11.0+ (Post-March 2027)' },
+];
+
+function getHeaderVariantClass(accent) {
+  switch (accent) {
+    case 'emerald':
+      return 'ae-version-header ae-version-header--emerald';
+    case 'violet':
+      return 'ae-version-header ae-version-header--violet';
+    case 'amber':
+      return 'ae-version-header ae-version-header--amber';
+    default:
+      return 'ae-version-header';
+  }
 }
 
-function renderReleaseCards(seriesId) {
-  const matching = RELEASES.filter((r) => r.seriesId === seriesId);
-  return matching
-    .map((rel) => {
-      const accentCls = getAccentClass(rel.accent);
-      const deliverablesHtml = rel.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join('');
-      const anchorId = slugifyVersion(rel.version);
-      return `
-        <article id="${escapeHtml(anchorId)}" class="ae-card">
-          <div class="ae-card-meta">
-            <span class="${accentCls}">${escapeHtml(rel.version)}</span>
-            <span aria-hidden="true">&middot;</span>
-            <span class="mono-tabular">${escapeHtml(rel.window)}</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>${escapeHtml(rel.status)}</span>
-          </div>
-          <h3 class="ae-card-title">${escapeHtml(rel.title)}</h3>
-          <p class="ae-card-body">${escapeHtml(rel.summary)}</p>
-          <ul class="ae-card-list">
-            ${deliverablesHtml}
-          </ul>
-        </article>
-      `;
-    })
+function getFilteredReleases(seriesId) {
+  if (seriesId === 'all') return RELEASES;
+  return RELEASES.filter((r) => r.seriesId === seriesId);
+}
+
+function renderJumpIndexHtml(releases) {
+  return releases
+    .map(
+      (rel, idx) => `
+      <li>
+        <a
+          href="#${escapeHtml(rel.id)}"
+          class="ae-jump-link ${idx === 0 ? 'is-active' : ''}"
+          data-jump-target="${escapeHtml(rel.id)}"
+        >
+          <span class="ae-jump-ver">${escapeHtml(rel.version)}</span>
+          <span class="ae-jump-date">${escapeHtml(rel.shortDate)}</span>
+        </a>
+      </li>
+    `
+    )
     .join('');
 }
 
-function renderRolloutSections(filterId) {
-  const sections = [...SERIES_OVERVIEW];
-  const showHorizon = filterId === 'all' || filterId === 'horizon';
+function renderStandaloneSectionsHtml(releases) {
+  return releases
+    .map((rel) => {
+      const accentCls = getAccentClass(rel.accent);
+      const headerCls = getHeaderVariantClass(rel.accent);
+      const deliverablesHtml = rel.deliverables
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join('');
+      const checklistHtml = (rel.checklist || [])
+        .map(
+          (item) => `
+          <li>
+            <span class="ae-check-mark ${accentCls}" aria-hidden="true">[&#10003;]</span>
+            <span>${escapeHtml(item)}</span>
+          </li>
+        `
+        )
+        .join('');
 
-  const seriesHtml = sections
-    .filter((s) => filterId === 'all' || s.id === filterId)
-    .map((series) => {
       return `
-        <section class="ae-section" aria-labelledby="${escapeHtml(series.id)}">
-          ${renderSectionHeading(
-            series.id,
-            `${series.code}: ${series.title}`,
-            `${series.window} · ${series.summary}`
-          )}
-          <div class="grid-2x2">
-            ${renderReleaseCards(series.id)}
+        <section id="${escapeHtml(rel.id)}" class="ae-version-section" aria-labelledby="${escapeHtml(rel.id)}-heading">
+          <div class="${headerCls}">
+            <div class="ae-version-meta">
+              <span class="${accentCls}">${escapeHtml(rel.version)}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="mono-tabular">${escapeHtml(rel.window)}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>${escapeHtml(rel.series)}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>${escapeHtml(rel.status)}</span>
+            </div>
+            <h2 id="${escapeHtml(rel.id)}-heading" class="ae-version-title">
+              ${escapeHtml(rel.title)}<a class="ae-anchor-badge" href="#${escapeHtml(rel.id)}" aria-label="Anchor link for ${escapeHtml(rel.version)}">#</a>
+            </h2>
+            <p class="ae-version-lead">${escapeHtml(rel.summary)}</p>
+          </div>
+
+          <div class="ae-version-body">
+            <div class="grid-2x2">
+              <article class="ae-card">
+                <div class="ae-card-meta">
+                  <span class="${accentCls}">Architectural Deliverable Breakdown</span>
+                </div>
+                <h3 class="ae-card-title">Committed Scope &amp; Mechanics</h3>
+                <ul class="ae-card-list">
+                  ${deliverablesHtml}
+                </ul>
+              </article>
+
+              <article class="ae-card">
+                <div class="ae-card-meta">
+                  <span class="text-emerald">Verified Engineering Checklist</span>
+                </div>
+                <h3 class="ae-card-title">Release Gate Criteria</h3>
+                <ul class="ae-checklist">
+                  ${checklistHtml}
+                </ul>
+              </article>
+            </div>
           </div>
         </section>
       `;
     })
     .join('');
-
-  const horizonHtml = showHorizon
-    ? `
-      <section class="ae-section" aria-labelledby="horizon">
-        ${renderSectionHeading(
-          'horizon',
-          'V11.0+ Horizon: 8 Spin-Off Companies & 20-Year Holding Group',
-          'Post-March 2027 ecosystem expansion following the custom .com production cutover.'
-        )}
-        <div class="grid-2x2">
-          ${renderReleaseCards('horizon')}
-        </div>
-      </section>
-    `
-    : '';
-
-  return seriesHtml + horizonHtml;
 }
 
 function renderRolloutMain() {
-  const filterTabs = [
-    { id: 'all', label: 'All Releases (V0–V11+)' },
-    { id: 'phase-0', label: 'Phase 0 (Dec 4–15)' },
-    { id: 'series-1', label: 'Series 1 (V1.0–V1.3)' },
-    { id: 'series-2', label: 'Series 2 (V2.0–V2.2)' },
-    { id: 'series-3', label: 'Series 3 (Jan 2027)' },
-    { id: 'series-4', label: 'Series 4 (Feb 2027)' },
-    { id: 'series-5', label: 'Series 5 (Mar 2027)' },
-    { id: 'horizon', label: 'Horizon (V11.0+)' },
-  ];
-
-  const tabsHtml = filterTabs
-    .map(
-      (tab) => `
-      <button
-        type="button"
-        class="ae-filter-btn ${tab.id === activeSeriesFilter ? 'is-active' : ''}"
-        data-series-filter="${escapeHtml(tab.id)}"
-      >
-        ${escapeHtml(tab.label)}
-      </button>
-    `
-    )
-    .join('');
+  const initialReleases = getFilteredReleases(activeSeriesFilter);
+  const optionsHtml = SERIES_FILTER_OPTIONS.map(
+    (opt) =>
+      `<option value="${escapeHtml(opt.id)}" ${opt.id === activeSeriesFilter ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`
+  ).join('');
 
   return `
     <section class="ae-hero" aria-labelledby="rollout-hero-title">
-      <div class="ae-kicker">02. Rollout Timeline &middot; Dec 2026 &ndash; March 2027 &amp; Beyond</div>
-      <h1 id="rollout-hero-title" class="ae-hero-title">Section-by-Section Decimal Releases (V0&ndash;V11+)</h1>
+      <div class="ae-kicker">02. Rollout Timeline &middot; Phase 0 through V11.0+ &middot; 19 Standalone Releases</div>
+      <h1 id="rollout-hero-title" class="ae-hero-title">Decimal Rollout Timeline (Dec 2026 &ndash; March 2027)</h1>
       <p class="ae-hero-lead">
-        Complete engineering and competition schedule spanning Phase 0 staging, December 21 BdMO Warm-Up,
-        42-Engine AI, PAYG Store, 20th Academy ELO, Sunday Mega #01, Portal #13 Arithmo Database, Offline PWA,
-        Smart Mistake Deck, and the March 31 .com Cutover &amp; Top 128 World Cup.
+        Dedicated standalone release specification for every decimal version from Phase 0 (Dec 4, 2026)
+        through V10.3 Custom .com Cutover &amp; Top 128 Annual World Cup (March 31, 2027) and V11.0+
+        8 Autonomous Spin-Offs.
       </p>
-      <div class="ae-toolbar" style="margin-top: 26px; margin-bottom: 0;">
-        <div class="ae-filter-tabs" role="tablist" aria-label="Filter releases by series">
-          ${tabsHtml}
-        </div>
-      </div>
     </section>
 
-    <div id="ae-rollout-sections">
-      ${renderRolloutSections(activeSeriesFilter)}
+    <div class="ae-rollout-layout">
+      <aside class="ae-rollout-sidebar" aria-label="Series Filter and Decimal Version Jump Index">
+        <div class="ae-sidebar-block">
+          <label for="ae-series-select" class="ae-sidebar-heading">Filter by Rollout Series</label>
+          <select
+            id="ae-series-select"
+            class="ae-select"
+            style="min-width: 0; width: 100%; flex: none;"
+          >
+            ${optionsHtml}
+          </select>
+        </div>
+
+        <div class="ae-sidebar-block">
+          <div class="ae-sidebar-heading">Decimal Version Jump Index</div>
+          <ul class="ae-jump-list" id="ae-jump-list">
+            ${renderJumpIndexHtml(initialReleases)}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="ae-rollout-main" id="ae-rollout-sections">
+        ${renderStandaloneSectionsHtml(initialReleases)}
+      </div>
     </div>
   `;
 }
 
-function wireRolloutFilters() {
-  const container = document.getElementById('ae-rollout-sections');
-  const buttons = Array.from(document.querySelectorAll('[data-series-filter]'));
-  if (!container) return;
+function setupScrollSpy() {
+  if (scrollObserver) {
+    scrollObserver.disconnect();
+    scrollObserver = null;
+  }
 
-  for (const btn of buttons) {
-    btn.addEventListener('click', () => {
-      const filterId = btn.getAttribute('data-series-filter') || 'all';
-      activeSeriesFilter = filterId;
-      for (const b of buttons) {
-        b.classList.toggle('is-active', b === btn);
+  const sections = Array.from(document.querySelectorAll('.ae-version-section'));
+  const jumpLinks = Array.from(document.querySelectorAll('.ae-jump-link'));
+  if (!sections.length || !jumpLinks.length) return;
+
+  const setActiveJump = (id) => {
+    for (const link of jumpLinks) {
+      link.classList.toggle('is-active', link.getAttribute('data-jump-target') === id);
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    scrollObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveJump(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-18% 0px -65% 0px',
+        threshold: 0.01,
       }
-      container.innerHTML = renderRolloutSections(filterId);
+    );
+
+    for (const sec of sections) {
+      scrollObserver.observe(sec);
+    }
+  }
+}
+
+function applySeriesFilter(seriesId) {
+  activeSeriesFilter = seriesId;
+  const filtered = getFilteredReleases(seriesId);
+  const jumpListEl = document.getElementById('ae-jump-list');
+  const sectionsEl = document.getElementById('ae-rollout-sections');
+  const selectEl = document.getElementById('ae-series-select');
+
+  if (selectEl) {
+    selectEl.value = seriesId;
+  }
+  if (jumpListEl) {
+    jumpListEl.innerHTML = renderJumpIndexHtml(filtered);
+  }
+  if (sectionsEl) {
+    sectionsEl.innerHTML = renderStandaloneSectionsHtml(filtered);
+  }
+  setupScrollSpy();
+}
+
+function handleInitialHashNavigation() {
+  const hash = window.location.hash ? window.location.hash.slice(1) : '';
+  if (!hash) return;
+
+  // If hash matches a series filter ID (like #series-2), filter to it or scroll to its first version
+  const seriesMatch = SERIES_FILTER_OPTIONS.find((opt) => opt.id === hash);
+  if (seriesMatch && hash !== 'phase-0' && hash !== 'all') {
+    applySeriesFilter(hash);
+    const firstInSeries = getFilteredReleases(hash)[0];
+    if (firstInSeries) {
+      const target = document.getElementById(firstInSeries.id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    return;
+  }
+
+  // Otherwise scroll to specific version ID anchor
+  const target = document.getElementById(hash);
+  if (target) {
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+}
+
+function wireRolloutExplorer() {
+  const selectEl = document.getElementById('ae-series-select');
+  if (selectEl) {
+    selectEl.addEventListener('change', () => {
+      applySeriesFilter(selectEl.value || 'all');
     });
   }
+
+  setupScrollSpy();
+  handleInitialHashNavigation();
 }
 
 mountPortalLayout({
   activeRouteId: 'rollout',
-  pageTitle: 'Rollout Timeline (V0–V11+) · Arithmo-Edge Roadmap',
+  pageTitle: 'Rollout Timeline (Phase 0 to V11.0+): Dec 2026 – March 2027 | Arithmo-Edge',
   renderMain: renderRolloutMain,
 });
 
-wireRolloutFilters();
+wireRolloutExplorer();

@@ -66,8 +66,8 @@ function renderReleaseDetailCard(release) {
         ${deliverablesHtml}
       </ul>
       <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px;">
-        <a class="ae-btn-secondary" href="${escapeHtml(resolveRoute('rollout/'))}">
-          Inspect Full V0&ndash;V11 Timeline &rarr;
+        <a class="ae-btn-secondary" href="${escapeHtml(resolveRoute(`rollout/#${release.id}`))}">
+          Inspect ${escapeHtml(release.version)} Specification &rarr;
         </a>
       </div>
     </div>
