@@ -256,7 +256,7 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
             </p>
             <div class="ae-footer-status">
               <span aria-hidden="true">&#9679;</span>
-              <span>GENESIS BUILD ACTIVE &middot; CUSTOM .COM LIVE FROM DAY 1 (DEC 2026)</span>
+              <span>GENESIS BUILD ACTIVE</span>
             </div>
             <p class="ae-card-meta" style="margin-top: 2px;">
               <span>Co-Founded by ${escapeHtml(PORTAL_META.cofounders[0].name)} (${escapeHtml(PORTAL_META.cofounders[0].handle)}) &amp; ${escapeHtml(PORTAL_META.cofounders[1].name)} (${escapeHtml(PORTAL_META.cofounders[1].handle)})</span>
