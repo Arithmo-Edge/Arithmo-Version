@@ -1,0 +1,86 @@
+name: CI Audit — Routes, JSON-LD, SEO & JS Syntax
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify required routes and SEO assets exist
+        run: |
+          for file in \
+            index.html \
+            rollout/index.html \
+            notices/index.html \
+            genesis/index.html \
+            vision/index.html \
+            assets/img/favicon.svg \
+            assets/css/theme.css \
+            assets/js/core/data.js \
+            assets/js/core/layout.js \
+            assets/js/pages/home.js \
+            assets/js/pages/rollout.js \
+            assets/js/pages/notices.js \
+            assets/js/pages/genesis.js \
+            assets/js/pages/vision.js \
+            robots.txt \
+            sitemap.xml; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required portal file: $file"
+              exit 1
+            fi
+          done
+
+      - name: Syntax-check all Vanilla JS modules
+        run: |
+          for js in $(find assets/js -name '*.js'); do
+            node --check "$js"
+          done
+
+      - name: Validate Schema.org JSON-LD blocks and sitemap URLs
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pages = ["index.html", "rollout/index.html", "notices/index.html", "genesis/index.html", "vision/index.html"];
+            for (const p of pages) {
+              const html = fs.readFileSync(p, "utf8");
+              if (!html.includes("<meta name=\"root-path\"")) {
+                throw new Error("Missing root-path meta in " + p);
+              }
+              const matches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+              if (matches.length === 0) {
+                throw new Error("Missing JSON-LD block in " + p);
+              }
+              for (const m of matches) {
+                JSON.parse(m[1]);
+              }
+            }
+            const sitemap = fs.readFileSync("sitemap.xml", "utf8");
+            const expected = [
+              "https://arithmo-edge.github.io/Ecosystem-Roadmap/",
+              "https://arithmo-edge.github.io/Ecosystem-Roadmap/rollout/",
+              "https://arithmo-edge.github.io/Ecosystem-Roadmap/notices/",
+              "https://arithmo-edge.github.io/Ecosystem-Roadmap/genesis/",
+              "https://arithmo-edge.github.io/Ecosystem-Roadmap/vision/"
+            ];
+            for (const url of expected) {
+              if (!sitemap.includes(url)) {
+                throw new Error("Missing URL in sitemap.xml: " + url);
+              }
+            }
+            console.log("All 5 routes, JSON-LD schemas, JS modules, and sitemap entries passed.");
+          '
