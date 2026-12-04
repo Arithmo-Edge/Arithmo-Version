@@ -133,7 +133,8 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
       `;
 
   const footerLinksHtml = NAV_ROUTES.map((route) => {
-    return `<li><a href="${escapeHtml(resolveRoute(route.path))}">${escapeHtml(route.label)}</a></li>`;
+    const compactLabel = compactMenuLabels[route.id] || route.label;
+    return `<li><a href="${escapeHtml(resolveRoute(route.path))}">${escapeHtml(compactLabel)}</a></li>`;
   }).join('');
 
   root.innerHTML = `
@@ -227,31 +228,68 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
     <footer class="ae-footer">
       <div class="ae-container">
         <div class="ae-footer-grid">
-          <div>
-            <h2 class="ae-card-title" style="margin-bottom: 10px;">${escapeHtml(PORTAL_META.portalTitle)}</h2>
-            <p class="ae-card-body" style="max-width: 54ch;">
-              Canonical release schedule, decimal rollout ledger (V0–V11+), Early-Bird activation rules,
-              and governance bulletins for Arithmo-Edge, powered by ${escapeHtml(PORTAL_META.poweredBy)}.
+          <div class="ae-footer-col">
+            <a href="${escapeHtml(resolveRoute(''))}" class="ae-footer-brand">
+              <img class="ae-footer-brand-mark" src="${escapeHtml(faviconHref)}" alt="" width="32" height="32" />
+              <span class="ae-footer-brand-title">${escapeHtml(PORTAL_META.brandName)}</span>
+            </a>
+            <p class="ae-card-body" style="max-width: 48ch;">
+              Canonical rollout ledger (Phase 0 to V11.0+), Early-Bird cohort activation rules,
+              and sovereign governance bulletins powered by ${escapeHtml(PORTAL_META.poweredBy)}.
             </p>
-            <p class="ae-card-meta" style="margin-top: 14px;">
+            <div class="ae-footer-status">
+              <span aria-hidden="true">&#9679;</span>
+              <span>GENESIS BUILD ACTIVE &middot; MARCH 31, 2027 .COM CUTOVER</span>
+            </div>
+            <p class="ae-card-meta" style="margin-top: 2px;">
               <span>Co-Founded by ${escapeHtml(PORTAL_META.cofounders[0].name)} (${escapeHtml(PORTAL_META.cofounders[0].handle)}) &amp; ${escapeHtml(PORTAL_META.cofounders[1].name)} (${escapeHtml(PORTAL_META.cofounders[1].handle)})</span>
             </p>
           </div>
-          <div>
-            <h3 class="ae-card-title" style="font-size: 1rem; margin-bottom: 12px;">Portal Routes &amp; Source</h3>
+
+          <div class="ae-footer-col">
+            <h2 class="ae-footer-heading">Portal Routes</h2>
             <ul class="ae-footer-links">
               ${footerLinksHtml}
+            </ul>
+          </div>
+
+          <div class="ae-footer-col">
+            <h2 class="ae-footer-heading">Ecosystem &amp; Source</h2>
+            <ul class="ae-footer-links">
               <li>
                 <a href="${escapeHtml(PORTAL_META.repoUrl)}" target="_blank" rel="noopener noreferrer">
-                  GitHub Repository (${escapeHtml(PORTAL_META.repoSlug)})
+                  GitHub Source (${escapeHtml(PORTAL_META.repoSlug)})
+                </a>
+              </li>
+              <li>
+                <a href="https://arithmo-edge.github.io/Contest-Portal/" target="_blank" rel="noopener noreferrer">
+                  Contest Mechanisms &amp; Forge Rulebook
+                </a>
+              </li>
+              <li>
+                <a href="https://rayaantasnim.github.io/Arithmo-Edge/" target="_blank" rel="noopener noreferrer">
+                  Master Showcase (Arithmo-Edge)
                 </a>
               </li>
             </ul>
+            <button
+              type="button"
+              class="ae-footer-search-btn"
+              id="ae-footer-open-search"
+              aria-label="Open global command search (Ctrl+K)"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Open Search</span>
+              <span class="ae-kbd">Ctrl+K</span>
+            </button>
           </div>
         </div>
 
         <div class="ae-footer-bottom">
-          <span>&copy; 2026–2027 Arithmo-Edge · Powered by ${escapeHtml(PORTAL_META.poweredBy)}</span>
+          <span>&copy; 2026&ndash;2027 Arithmo-Edge &middot; Powered by ${escapeHtml(PORTAL_META.poweredBy)}</span>
           <span class="mono-tabular">Staging: rayaantasnim.github.io/Arithmo-Version &middot; .com Cutover: March 31, 2027</span>
         </div>
       </div>
@@ -266,6 +304,14 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
   initCommandPalette();
   wireScrollFeatures();
   wireCardSpotlight();
+
+  const footerSearchBtn = document.getElementById('ae-footer-open-search');
+  const headerSearchBtn = document.getElementById('ae-open-search');
+  if (footerSearchBtn && headerSearchBtn) {
+    footerSearchBtn.addEventListener('click', () => {
+      headerSearchBtn.click();
+    });
+  }
 
   // Launch non-blocking 3D WebGL cosmic polyhedron canvas after main DOM mount
   if (typeof window.requestIdleCallback === 'function') {

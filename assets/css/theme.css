@@ -891,15 +891,17 @@ h4 {
 /* Back-to-top button */
 .ae-back-to-top {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 1.25rem;
+  bottom: 1.25rem;
   z-index: 9900;
   min-width: 44px;
   min-height: 44px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: rgba(5, 8, 20, 0.92);
+  background: rgba(5, 8, 20, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--text-primary);
   font-size: 0.84rem;
   font-weight: 600;
@@ -907,7 +909,7 @@ h4 {
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
-  transition: opacity 180ms ease, transform 180ms ease, border-color 180ms ease;
+  transition: opacity 200ms var(--ease-cosmic), transform 200ms var(--ease-cosmic), border-color 200ms var(--ease-cosmic), box-shadow 200ms var(--ease-cosmic);
 }
 
 .ae-back-to-top.is-visible {
@@ -918,27 +920,87 @@ h4 {
 
 .ae-back-to-top:hover {
   border-color: var(--accent-cyan);
+  box-shadow: 0 8px 22px rgba(0, 240, 255, 0.18);
 }
 
-/* Footer */
+/* Flagship 3-Column Glassmorphic Footer */
 .ae-footer {
-  margin-top: 32px;
-  border-top: 1px solid var(--border-hairline);
-  background: rgba(5, 8, 20, 0.9);
-  padding: 40px 0 48px;
+  position: relative;
+  z-index: 3;
+  margin-top: 4rem;
+  border-top: 1px solid rgba(0, 240, 255, 0.22);
+  background: linear-gradient(180deg, rgba(5, 8, 20, 0.88) 0%, rgba(3, 5, 14, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 3.5rem 0 2.5rem;
 }
 
 .ae-footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 2.25rem;
 }
 
 @media (min-width: 768px) {
   .ae-footer-grid {
-    grid-template-columns: 1.4fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2.5rem;
   }
+}
+
+.ae-footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ae-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ae-footer-brand-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.36));
+}
+
+.ae-footer-brand-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.ae-footer-heading {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.ae-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.14);
+  max-width: 100%;
+  line-height: 1.4;
 }
 
 .ae-footer-links {
@@ -952,20 +1014,62 @@ h4 {
   color: var(--text-secondary);
 }
 
+.ae-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 180ms var(--ease-cosmic), transform 180ms var(--ease-cosmic);
+}
+
 .ae-footer-links a:hover {
   color: var(--accent-cyan);
+  transform: translateX(2px);
+}
+
+.ae-footer-search-btn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 17, 36, 0.9);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 200ms var(--ease-cosmic), background-color 200ms var(--ease-cosmic), box-shadow 200ms var(--ease-cosmic), transform 200ms var(--ease-cosmic);
+}
+
+.ae-footer-search-btn:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 240, 255, 0.14);
+  transform: translateY(-1px);
 }
 
 .ae-footer-bottom {
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
   border-top: 1px solid var(--border-hairline);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  gap: 12px 24px;
   font-size: 0.84rem;
   color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .ae-footer-bottom {
+    padding-bottom: 0;
+    padding-right: 5.5rem;
+  }
 }
 
 /* ==========================================================================
