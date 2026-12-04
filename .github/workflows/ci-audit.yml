@@ -1,4 +1,4 @@
-name: CI Audit — Routes, JSON-LD, SEO & JS Syntax
+name: CI Audit — Routes, Assets, JSON-LD, SEO & JS Syntax
 
 on:
   push:
@@ -20,9 +20,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Verify required routes and SEO assets exist
+      - name: Verify required routes, WebGL, Command Palette, README and SEO assets exist
         run: |
           for file in \
+            README.md \
             index.html \
             rollout/index.html \
             notices/index.html \
@@ -32,6 +33,8 @@ jobs:
             assets/css/theme.css \
             assets/js/core/data.js \
             assets/js/core/layout.js \
+            assets/js/core/command-palette.js \
+            assets/js/core/three-bg.js \
             assets/js/pages/home.js \
             assets/js/pages/rollout.js \
             assets/js/pages/notices.js \
@@ -51,36 +54,63 @@ jobs:
             node --check "$js"
           done
 
-      - name: Validate Schema.org JSON-LD blocks and sitemap URLs
+      - name: Validate relative asset references, canonical URLs, JSON-LD blocks & sitemap
         run: |
           node -e '
             const fs = require("fs");
-            const pages = ["index.html", "rollout/index.html", "notices/index.html", "genesis/index.html", "vision/index.html"];
-            for (const p of pages) {
-              const html = fs.readFileSync(p, "utf8");
-              if (!html.includes("<meta name=\"root-path\"")) {
-                throw new Error("Missing root-path meta in " + p);
-              }
-              const matches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-              if (matches.length === 0) {
-                throw new Error("Missing JSON-LD block in " + p);
-              }
-              for (const m of matches) {
-                JSON.parse(m[1]);
-              }
-            }
-            const sitemap = fs.readFileSync("sitemap.xml", "utf8");
-            const expected = [
-              "https://rayaantasnim.github.io/Arithmo-Version/",
-              "https://rayaantasnim.github.io/Arithmo-Version/rollout/",
-              "https://rayaantasnim.github.io/Arithmo-Version/notices/",
-              "https://rayaantasnim.github.io/Arithmo-Version/genesis/",
-              "https://rayaantasnim.github.io/Arithmo-Version/vision/"
+            const path = require("path");
+            const pages = [
+              { file: "index.html", canonical: "https://rayaantasnim.github.io/Arithmo-Version/" },
+              { file: "rollout/index.html", canonical: "https://rayaantasnim.github.io/Arithmo-Version/rollout/" },
+              { file: "notices/index.html", canonical: "https://rayaantasnim.github.io/Arithmo-Version/notices/" },
+              { file: "genesis/index.html", canonical: "https://rayaantasnim.github.io/Arithmo-Version/genesis/" },
+              { file: "vision/index.html", canonical: "https://rayaantasnim.github.io/Arithmo-Version/vision/" }
             ];
-            for (const url of expected) {
-              if (!sitemap.includes(url)) {
-                throw new Error("Missing URL in sitemap.xml: " + url);
+
+            for (const { file, canonical } of pages) {
+              const html = fs.readFileSync(file, "utf8");
+              const dir = path.dirname(file);
+
+              if (!html.includes("<meta name=\"root-path\"")) {
+                throw new Error("Missing root-path meta in " + file);
+              }
+              if (!html.includes("href=\"" + canonical + "\"")) {
+                throw new Error("Missing expected canonical URL (" + canonical + ") in " + file);
+              }
+              if (html.includes("favicon.svg")) {
+                throw new Error("Legacy favicon.svg reference found in " + file);
+              }
+
+              // Validate all local asset links (CSS, JS, favicon) resolve on disk
+              const refRegex = /<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+)"/g;
+              for (const match of html.matchAll(refRegex)) {
+                const ref = match[1];
+                if (/^(?:https?:|data:|mailto:|#)/.test(ref)) continue;
+                const cleanRef = ref.split("?")[0].split("#")[0];
+                const resolved = path.normalize(path.join(dir, cleanRef));
+                if (!fs.existsSync(resolved)) {
+                  throw new Error("Broken local asset reference in " + file + ": " + ref + " -> " + resolved);
+                }
+              }
+
+              // Validate Schema.org JSON-LD blocks parse cleanly
+              const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+              if (ldMatches.length === 0) {
+                throw new Error("Missing JSON-LD block in " + file);
+              }
+              for (const m of ldMatches) {
+                const parsed = JSON.parse(m[1]);
+                if (!parsed["@context"] || !parsed["@graph"]) {
+                  throw new Error("Invalid Schema.org @graph structure in " + file);
+                }
               }
             }
-            console.log("All 5 routes, JSON-LD schemas, JS modules, and sitemap entries passed.");
+
+            const sitemap = fs.readFileSync("sitemap.xml", "utf8");
+            for (const { canonical } of pages) {
+              if (!sitemap.includes(canonical)) {
+                throw new Error("Missing URL in sitemap.xml: " + canonical);
+              }
+            }
+            console.log("All 5 routes, relative assets, canonical URLs, JSON-LD @graph schemas, JS modules, and sitemap entries passed.");
           '

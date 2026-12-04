@@ -1,11 +1,6 @@
-import {
-  EARLY_BIRD_COHORTS,
-  NAV_ROUTES,
-  PORTAL_META,
-  RELEASE_NOTICES,
-  RELEASES,
-  SPIN_OFF_COMPANIES,
-} from './data.js';
+import { initCommandPalette } from './command-palette.js';
+import { NAV_ROUTES, PORTAL_META } from './data.js';
+import { initCosmicWebGLBackground } from './three-bg.js';
 
 /**
  * Escapes HTML special characters to ensure safe DOM rendering.
@@ -76,64 +71,6 @@ export function getAccentClass(accent) {
   }
 }
 
-/**
- * Builds searchable index entries across all portal modules.
- */
-function buildSearchIndex() {
-  const items = [];
-
-  for (const route of NAV_ROUTES) {
-    items.push({
-      type: 'Page',
-      title: route.label,
-      subtitle: route.description,
-      href: resolveRoute(route.path),
-      keywords: `${route.label} ${route.description} ${route.path}`.toLowerCase(),
-    });
-  }
-
-  for (const rel of RELEASES) {
-    items.push({
-      type: rel.series,
-      title: `${rel.version} · ${rel.title}`,
-      subtitle: `${rel.window} — ${rel.summary}`,
-      href: resolveRoute(`rollout/#${encodeURIComponent(rel.id)}`),
-      keywords: `${rel.version} ${rel.series} ${rel.title} ${rel.window} ${rel.summary} ${rel.deliverables.join(' ')}`.toLowerCase(),
-    });
-  }
-
-  for (const notice of RELEASE_NOTICES) {
-    items.push({
-      type: notice.code,
-      title: notice.title,
-      subtitle: `${notice.date} · ${notice.category}`,
-      href: resolveRoute(`notices/#${notice.id}`),
-      keywords: `${notice.code} ${notice.title} ${notice.category} ${notice.summary} ${notice.signoff}`.toLowerCase(),
-    });
-  }
-
-  for (const cohort of EARLY_BIRD_COHORTS) {
-    items.push({
-      type: 'Cohort',
-      title: `${cohort.name} (${cohort.ranks})`,
-      subtitle: `${cohort.activationRule} — ${cohort.reward}`,
-      href: resolveRoute(`genesis/#${cohort.id}`),
-      keywords: `${cohort.name} ${cohort.ranks} ${cohort.activationRule} ${cohort.reward}`.toLowerCase(),
-    });
-  }
-
-  for (const spinoff of SPIN_OFF_COMPANIES) {
-    items.push({
-      type: `Spin-Off ${spinoff.index}`,
-      title: spinoff.name,
-      subtitle: `${spinoff.horizon} — ${spinoff.focus}`,
-      href: resolveRoute('vision/#spinoffs'),
-      keywords: `${spinoff.name} ${spinoff.focus} ${spinoff.horizon}`.toLowerCase(),
-    });
-  }
-
-  return items;
-}
 
 /**
  * Mounts the shared Enterprise Portal Layout:
@@ -325,8 +262,20 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
   }
 
   wireDrawerNavigation();
-  wireCommandSearch();
+  initCommandPalette();
   wireScrollFeatures();
+  wireCardSpotlight();
+
+  // Launch non-blocking 3D WebGL cosmic polyhedron canvas after main DOM mount
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(() => {
+      initCosmicWebGLBackground();
+    }, { timeout: 300 });
+  } else {
+    setTimeout(() => {
+      initCosmicWebGLBackground();
+    }, 30);
+  }
 }
 
 function wireDrawerNavigation() {
@@ -367,79 +316,26 @@ function wireDrawerNavigation() {
   });
 }
 
-function wireCommandSearch() {
-  const openBtn = document.getElementById('ae-open-search');
-  const modal = document.getElementById('ae-search-modal');
-  const closeBtn = document.getElementById('ae-search-close');
-  const input = document.getElementById('ae-search-input');
-  const resultsEl = document.getElementById('ae-search-results');
+function wireCardSpotlight() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
 
-  if (!openBtn || !modal || !closeBtn || !input || !resultsEl) return;
-
-  const searchIndex = buildSearchIndex();
-
-  const renderResults = (query) => {
-    const trimmed = query.trim().toLowerCase();
-    const matches = trimmed
-      ? searchIndex.filter((item) => item.keywords.includes(trimmed))
-      : searchIndex.slice(0, 8);
-
-    if (matches.length === 0) {
-      resultsEl.innerHTML = `
-        <div class="ae-card" style="padding: 16px;">
-          <p class="ae-card-body">No matching roadmap milestones, notices, or cohorts found for "${escapeHtml(query)}".</p>
-        </div>
-      `;
-      return;
-    }
-
-    resultsEl.innerHTML = matches
-      .slice(0, 12)
-      .map(
-        (item) => `
-          <a href="${escapeHtml(item.href)}" class="ae-search-item">
-            <div class="ae-card-meta">
-              <span class="text-cyan">${escapeHtml(item.type)}</span>
-            </div>
-            <strong style="font-family: var(--font-display); font-size: 0.96rem;">${escapeHtml(item.title)}</strong>
-            <span style="font-size: 0.84rem; color: var(--text-muted);">${escapeHtml(item.subtitle)}</span>
-          </a>
-        `
-      )
-      .join('');
-  };
-
-  const setSearchOpen = (open) => {
-    modal.classList.toggle('is-open', open);
-    if (open) {
-      renderResults(input.value);
-      setTimeout(() => input.focus(), 10);
-    }
-  };
-
-  openBtn.addEventListener('click', () => setSearchOpen(true));
-  closeBtn.addEventListener('click', () => {
-    setSearchOpen(false);
-    openBtn.focus();
-  });
-
-  modal.addEventListener('click', (event) => {
-    if (event.target === modal) {
-      setSearchOpen(false);
-    }
-  });
-
-  input.addEventListener('input', () => renderResults(input.value));
-
-  document.addEventListener('keydown', (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      setSearchOpen(!modal.classList.contains('is-open'));
-    } else if (event.key === 'Escape' && modal.classList.contains('is-open')) {
-      setSearchOpen(false);
-      openBtn.focus();
-    }
-  });
+  document.addEventListener(
+    'pointermove',
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const surface = target.closest('.ae-card, .ae-version-section');
+      if (!surface) return;
+      const rect = surface.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      surface.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      surface.style.setProperty('--my', `${y.toFixed(1)}%`);
+    },
+    { passive: true }
+  );
 }
 
 function wireScrollFeatures() {
