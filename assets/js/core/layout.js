@@ -146,7 +146,10 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
       <div class="ae-container ae-header-inner">
         <a href="${escapeHtml(resolveRoute(''))}" class="ae-brand" aria-label="${escapeHtml(PORTAL_META.portalTitle)}">
           <img class="ae-brand-mark" src="${escapeHtml(faviconHref)}" alt="" width="30" height="30" />
-          <span class="ae-brand-text">${escapeHtml(PORTAL_META.brandName)}</span>
+          <span class="ae-brand-text">
+            <span class="brand-primary">ARITHMO-EDGE<span class="brand-dot" aria-hidden="true"> &middot;</span></span>
+            <span class="brand-sub">ROADMAP &amp; RELEASES</span>
+          </span>
         </a>
 
         <div class="ae-header-actions">
@@ -183,6 +186,20 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
           aria-label="Primary portal navigation"
           aria-hidden="true"
         >
+          <div class="ae-drawer-search-wrap">
+            <button
+              type="button"
+              class="ae-drawer-search-btn"
+              id="ae-drawer-open-search"
+              aria-label="Search releases and versions (Ctrl+K)"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Search Releases &amp; Versions</span>
+            </button>
+          </div>
           <ul class="ae-drawer-list">
             ${drawerLinksHtml}
           </ul>
@@ -306,9 +323,24 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
   wireCardSpotlight();
 
   const footerSearchBtn = document.getElementById('ae-footer-open-search');
+  const drawerSearchBtn = document.getElementById('ae-drawer-open-search');
   const headerSearchBtn = document.getElementById('ae-open-search');
   if (footerSearchBtn && headerSearchBtn) {
     footerSearchBtn.addEventListener('click', () => {
+      headerSearchBtn.click();
+    });
+  }
+  if (drawerSearchBtn && headerSearchBtn) {
+    drawerSearchBtn.addEventListener('click', () => {
+      const toggler = document.getElementById('ae-nav-toggler');
+      const drawer = document.getElementById('ae-nav-drawer');
+      const backdrop = document.getElementById('ae-nav-backdrop');
+      if (drawer && backdrop && toggler) {
+        drawer.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        toggler.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
       headerSearchBtn.click();
     });
   }
