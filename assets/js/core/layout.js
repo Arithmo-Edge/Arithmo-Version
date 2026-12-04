@@ -92,7 +92,7 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
     home: '01. Home',
     rollout: '02. Rollout Timeline',
     notices: '03. Release Notices',
-    genesis: '04. Early-Bird & Cutover',
+    genesis: '04. Early-Bird & Dual-Domain',
     vision: '05. Vision & 8 Spin-Offs',
   };
 
@@ -256,7 +256,7 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
             </p>
             <div class="ae-footer-status">
               <span aria-hidden="true">&#9679;</span>
-              <span>GENESIS BUILD ACTIVE &middot; MARCH 31, 2027 .COM CUTOVER</span>
+              <span>GENESIS BUILD ACTIVE &middot; CUSTOM .COM LIVE FROM DAY 1 (DEC 2026)</span>
             </div>
             <p class="ae-card-meta" style="margin-top: 2px;">
               <span>Co-Founded by ${escapeHtml(PORTAL_META.cofounders[0].name)} (${escapeHtml(PORTAL_META.cofounders[0].handle)}) &amp; ${escapeHtml(PORTAL_META.cofounders[1].name)} (${escapeHtml(PORTAL_META.cofounders[1].handle)})</span>
@@ -307,7 +307,7 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
 
         <div class="ae-footer-bottom">
           <span>&copy; 2026&ndash;2027 Arithmo-Edge &middot; Powered by ${escapeHtml(PORTAL_META.poweredBy)}</span>
-          <span class="mono-tabular">Staging: rayaantasnim.github.io/Arithmo-Version &middot; .com Cutover: March 31, 2027</span>
+          <span class="mono-tabular">Dual-Edge: Custom .com + GitHub Pages Live Dec 2026 &middot; World Cup Finale: Mar 31, 2027</span>
         </div>
       </div>
     </footer>

@@ -2,7 +2,7 @@
 
 # Arithmo-Edge: Ecosystem Roadmap & Release Notice Portal
 
-**Canonical Staging Portal:** [https://rayaantasnim.github.io/Arithmo-Version/](https://rayaantasnim.github.io/Arithmo-Version/) · **Source Repository:** [rayaantasnim/Arithmo-Version](https://github.com/rayaantasnim/Arithmo-Version)  
+**Canonical Staging Portal:** [https://rayaantasnim.github.io/Arithmo-Version/](https://rayaantasnim.github.io/Arithmo-Version/) · **Source Repository:** [rayaantasnim/Arithmo-Version](https://github.com/rayaantasnim/Arithmo-Version) · **Day-1 Dual-Edge:** Custom `.com` + 14 GitHub Pages Portals (Live Dec 2026)  
 **Powered by Olympiad Edge** · Co-Founded by **Rayaan Tasnim** (`@rayaantasnim`) & **Jalees Habib** (`@jaleeshabib`)
 
 [![Portal Status](https://img.shields.io/badge/Portal_Status-Phase_0_Active-00f0ff?style=flat-square&labelColor=050814)](https://rayaantasnim.github.io/Arithmo-Version/)
@@ -21,7 +21,7 @@
 | **01. Home** | Master Roadmap Overview & Live Launch Countdowns | [`https://rayaantasnim.github.io/Arithmo-Version/`](https://rayaantasnim.github.io/Arithmo-Version/) |
 | **02. Rollout Timeline** | Section-by-Section Decimal Releases (`Phase 0` – `V11.0+`) | [`https://rayaantasnim.github.io/Arithmo-Version/rollout/`](https://rayaantasnim.github.io/Arithmo-Version/rollout/) |
 | **03. Release Notices** | Sovereign Changelog & Official Rulebook Bulletins (`NOTICE-2026-01` – `08`) | [`https://rayaantasnim.github.io/Arithmo-Version/notices/`](https://rayaantasnim.github.io/Arithmo-Version/notices/) |
-| **04. Early-Bird & Cutover** | First 500 Activation Rules (`2×2` Gate), Legacy Medals & `.com` Cutover | [`https://rayaantasnim.github.io/Arithmo-Version/genesis/`](https://rayaantasnim.github.io/Arithmo-Version/genesis/) |
+| **04. Early-Bird & Dual-Domain** | First 500 Activation Rules (`2×2` Gate), Legacy Medals & Day-1 Dual-Domain Architecture | [`https://rayaantasnim.github.io/Arithmo-Version/genesis/`](https://rayaantasnim.github.io/Arithmo-Version/genesis/) |
 | **05. Vision & Spin-Offs** | Year-1 Zero-Burn Economics, 20-Year Holding Group & 14-Portal Matrix | [`https://rayaantasnim.github.io/Arithmo-Version/vision/`](https://rayaantasnim.github.io/Arithmo-Version/vision/) |
 
 ---
@@ -47,14 +47,14 @@
 | **V7.0** | Series 4 | Late Feb 2027 | Inaugural **Sunday Mega #01: The Infinite Gauntlet** (60m zero-dashboard AI speed-run, max 3 tries, permanent skip, GitHub-style `×N` medals, 4-stage `Total + 1` backup audit) |
 | **V8.0** | Series 5 | Early Mar 2027 | Portal `#13` Arithmo Database: post-embargo archive of all contests (incl. internal academy) + `IMO / Putnam / RMM / BMO / BdMO` sets, strict `<3` quorum vault seal, 100% free viewing & Virtual Practice |
 | **V9.0** | Series 5 | Mid Mar 2027 | 14-Portal Offline-First PWA (`Service Workers + IndexedDB ChronoVault`), `T-15m` contest push alerts & `V10.3` AI Smart Mistake Deck (7-day spaced repetition) |
-| **V10.0 – V10.3** | Series 5 | **March 31, 2027** | Seamless **Custom `.com` Domain Cutover** (keeping all 14 `arithmo-edge.github.io` URLs permanently active) + **Top 128 Annual World Cup** (`128 → 64 → 32 → 16 → 8 → Final 4`, Rotating Golden Crown & Top-8 certificates) |
+| **V10.0 – V10.3** | Series 5 | **March 31, 2027** | **Top 128 Annual World Cup & V10.3 Flagship Leap** — Full `V1.0–V10.3` completion across our Day-1 Dual-Edge Custom `.com` domain + 14 permanently active `arithmo-edge.github.io` portals + **Top 128 Annual World Cup** (`128 → 64 → 32 → 16 → 8 → Final 4`, Rotating Golden Crown & Top-8 certificates) |
 | **V11.0+** | Horizon | Post-Mar 2027 | Olympiad Edge 20-Year Holding Group scaling 8 autonomous spin-off verticals while keeping core student Olympiad arenas **100% Free Forever** |
 
 ---
 
 ## Early-Bird Cohorts & Anti-Squatting Activation Gate (`2×2` Rule)
 
-Simply registering an account does **not** lock a scarce Early-Bird seat. To prevent passive bot squatting, every competitor in the **First 500 User Cohorts** must complete **at least 2 Rated contests** and achieve **at least 2 successful solves in each** (`>=2 × >=2`) prior to the March 31, 2027 cutover:
+Simply registering an account does **not** lock a scarce Early-Bird seat. To prevent passive bot squatting, every competitor in the **First 500 User Cohorts** must complete **at least 2 Rated contests** and achieve **at least 2 successful solves in each** (`>=2 × >=2`) prior to the March 31, 2027 Top 128 Annual World Cup Finale:
 
 | Cohort | Allocation | Mandatory Activation Gate | Permanent Reward |
 | :--- | :--- | :--- | :--- |
@@ -125,7 +125,7 @@ rayaantasnim/Arithmo-Version
 ├── index.html                         # Route 01 (/): Master Overview & Dual Countdowns
 ├── rollout/index.html                 # Route 02 (/rollout/): 19 Decimal Releases (V0–V11+)
 ├── notices/index.html                 # Route 03 (/notices/): Official Release Notices (01–08)
-├── genesis/index.html                 # Route 04 (/genesis/): Early-Bird 2x2 Simulator & Cutover
+├── genesis/index.html                 # Route 04 (/genesis/): Early-Bird 2x2 Simulator & Dual-Domain
 ├── vision/index.html                  # Route 05 (/vision/): Holding Vision, 8 Spin-Offs & 14 Portals
 ├── assets/
 │   ├── img/favicon.ico                # Multi-res ICO brand emblem (browser tab + navbar)

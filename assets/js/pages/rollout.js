@@ -15,7 +15,7 @@ const SERIES_FILTER_OPTIONS = [
   { id: 'series-2', label: 'Series 2 · V2.0–V2.2 (Dec 21 – Dec 31, 2026)' },
   { id: 'series-3', label: 'Series 3 · V3.0–V3.2 (Jan 2027)' },
   { id: 'series-4', label: 'Series 4 · V4.0–V7.0 (Feb 2027)' },
-  { id: 'series-5', label: 'Series 5 · V8.0–V10.3 (March 2027 Cutover)' },
+  { id: 'series-5', label: 'Series 5 · V8.0–V10.3 (March 2027 World Cup & PWA)' },
   { id: 'horizon', label: 'Horizon · V11.0+ (Post-March 2027)' },
 ];
 
@@ -135,8 +135,8 @@ function renderRolloutMain() {
       <h1 id="rollout-hero-title" class="ae-hero-title">Decimal Rollout Timeline (Dec 2026 &ndash; March 2027)</h1>
       <p class="ae-hero-lead">
         Dedicated standalone release specification for every decimal version from Phase 0 (Dec 4, 2026)
-        through V10.3 Custom .com Cutover &amp; Top 128 Annual World Cup (March 31, 2027) and V11.0+
-        8 Autonomous Spin-Offs.
+        and Day-1 Dual-Edge Custom .com + GitHub Pages launch through V10.3 Top 128 Annual World Cup
+        &amp; Flagship Leap (March 31, 2027) and V11.0+ 8 Autonomous Spin-Offs.
       </p>
     </section>
 

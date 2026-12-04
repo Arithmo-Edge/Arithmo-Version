@@ -11,8 +11,8 @@ export const PORTAL_META = {
   liveBaseUrl: 'https://rayaantasnim.github.io/Arithmo-Version/',
   repoUrl: 'https://github.com/rayaantasnim/Arithmo-Version',
   repoSlug: 'rayaantasnim/Arithmo-Version',
-  futureCanonicalDomain: 'arithmo-edge.com',
-  cutoverDateIso: '2027-03-31T00:00:00+06:00',
+  canonicalCustomDomain: 'arithmo-edge.com',
+  worldCupDateIso: '2027-03-31T00:00:00+06:00',
   bdmoWarmupDateIso: '2026-12-21T18:00:00+06:00',
   cofounders: [
     {
@@ -55,9 +55,9 @@ export const NAV_ROUTES = [
   {
     id: 'genesis',
     index: '04',
-    label: '04. Early-Bird & .com Cutover',
+    label: '04. Early-Bird & Dual-Domain',
     path: 'genesis/',
-    description: 'First 500 Cohort Activation Rules, Referrals & Domain Cutover',
+    description: 'First 500 Cohort Activation Rules, Referrals & Day-1 Dual-Edge Domain Architecture',
   },
   {
     id: 'vision',
@@ -80,13 +80,13 @@ export const COUNTDOWNS = [
     route: 'rollout/#v2-0',
   },
   {
-    id: 'com-cutover',
-    title: 'Custom .com Cutover & Top 128 World Cup (V10.3)',
+    id: 'top-128-world-cup',
+    title: 'Top 128 Annual World Cup & V10.3 Flagship Leap',
     targetIso: '2027-03-31T00:00:00+06:00',
     dateLabel: 'March 31, 2027 · 00:00 BST',
     accent: 'violet',
     summary:
-      'Seamless activation of the canonical custom .com production domain while preserving all 14 GitHub Pages URLs, alongside the Top 128 World Cup Finals.',
+      'Completion of the full V1.0–V10.3 rollout, 14-portal Offline PWA, AI Smart Mistake Deck, and the 128 → 64 → 32 → 16 → 8 → Final 4 Annual World Cup Finals.',
     route: 'rollout/#v10-0-to-v10-3',
   },
 ];
@@ -170,16 +170,16 @@ export const SERIES_OVERVIEW = [
   {
     id: 'series-5',
     code: 'Series 5 · V8.0–V10.3',
-    title: 'Arithmo Database, Offline PWA, Smart Mistake Deck & .com Cutover',
+    title: 'Arithmo Database, Offline PWA, Smart Mistake Deck & Top 128 World Cup',
     window: 'March 2027',
     accent: 'emerald',
-    status: 'Cutover Horizon',
+    status: 'Championship Horizon',
     summary:
-      'Completes the 14-portal Year-1 suite with Portal #13 Arithmo Database, Offline-First PWA & Smart Mistake Deck, and the March 31 Custom .com Cutover + Top 128 Annual World Cup.',
+      'Completes the 14-portal Year-1 suite with Portal #13 Arithmo Database, 14-Portal Offline-First PWA & AI Smart Mistake Deck, and the March 31 Top 128 Annual World Cup Flagship Leap.',
     highlights: [
       'V8.0 Portal #13 Arithmo Database & Virtual Practice (Early Mar)',
       'V9.0 14-Portal Offline PWA & Smart Mistake Deck (Mid Mar)',
-      'V10.0–V10.3 Custom .com Cutover & Top 128 World Cup (Mar 31)',
+      'V10.0–V10.3 Top 128 Annual World Cup & V10.3 Flagship Leap (Mar 31)',
     ],
   },
 ];
@@ -599,20 +599,21 @@ export const RELEASES = [
     version: 'V10.0 – V10.3',
     series: 'Series 5',
     seriesId: 'series-5',
-    title: 'Custom .com Domain & Top 128 Annual World Cup (Grand Cutover)',
+    title: 'Top 128 Annual World Cup & V10.3 Flagship Leap',
     window: 'March 31, 2027',
     shortDate: 'Mar 31, 2027',
-    status: 'Grand Cutover',
+    status: 'Flagship Finale',
     accent: 'cyan',
     summary:
-      'Seamless activation of the canonical custom .com production domain while keeping all 14 arithmo-edge.github.io URLs permanently active, paired with the 128 → 64 → 32 → 16 → 8 → Final 4 Annual World Cup.',
+      'Marks the completion of the full V1.0–V10.3 rollout across the Dual-Edge Custom .com + GitHub Pages architecture, uniting the 14-portal Offline PWA, AI Smart Mistake Deck, and the 128 → 64 → 32 → 16 → 8 → Final 4 Annual World Cup.',
     deliverables: [
-      'Seamless custom .com production domain cutover while keeping all 14 arithmo-edge.github.io URLs permanently active',
+      'Completion of the full V1.0–V10.3 Year-1 rollout across all 14 federated portals',
+      'Full integration of 14-portal Offline-First PWA & V10.3 AI Smart Mistake Deck across Dual-Edge Custom .com + GitHub Pages',
       'Top 128 Annual World Cup single-elimination bracket: 128 → 64 → 32 → 16 → 8 → Final 4',
       'Rotating Golden Crown champion distinction & Top-8 verified printable certificates',
     ],
     checklist: [
-      'Maintain permanent dual-availability across custom .com and all 14 arithmo-edge.github.io paths',
+      'Verify zero-downtime Dual-Edge Custom .com + GitHub Pages telemetry across Season-1 championship load',
       'Seed Top 128 World Cup qualifiers from Season-1 Overall & Championship ELO standings',
       'Issue Rotating Golden Crown & Top-8 printable certificates upon Final 4 completion',
     ],
@@ -637,7 +638,7 @@ export const RELEASES = [
     checklist: [
       'Lock 100% Free Forever core student arena charter across all spin-off charters',
       'Establish independent governance & P&L autonomy for all 8 spin-off companies',
-      'Continue compounding 14-portal infrastructure post-March 31 cutover',
+      'Continue compounding 14-portal infrastructure post-Season 1 World Cup finale',
     ],
   },
 ];
@@ -649,7 +650,7 @@ export const EARLY_BIRD_RULE = {
   minContests: 2,
   minSolvesPerContest: 2,
   eligibleStartingWith: 'V1.0 / V2.0 Rated Rounds (Dec 16–21, 2026 onward)',
-  deadlineWindow: 'Prior to March 31, 2027 Custom .com Cutover',
+  deadlineWindow: 'Prior to March 31, 2027 Top 128 Annual World Cup Finale',
 };
 
 export const EARLY_BIRD_COHORTS = [
@@ -771,12 +772,12 @@ export const REFERRAL_PROTOCOL = {
   ],
 };
 
-export const DOMAIN_CUTOVER = {
-  cutoverDate: 'March 31, 2027 (V10.0 – V10.3)',
+export const DUAL_DOMAIN_ARCHITECTURE = {
+  launchStatus: 'Live from Day 1 (December 2026 Public Launch)',
   githubPagesPromise:
-    'All 14 arithmo-edge.github.io portals remain permanently live forever with zero broken bookmarks.',
+    'The canonical custom .com production domain is active right from initial public launch in December 2026, operating seamlessly alongside all 14 permanent arithmo-edge.github.io federated portal routes.',
   productionSync:
-    'The canonical custom .com production domain activates on March 31, 2027, synchronizing all Firebase Auth sessions, ELO ledgers, and early-bird perks seamlessly via Arithmo-Core-SDK.',
+    'Dual-Edge Custom .com + GitHub Pages synchronization keeps all Firebase Auth sessions, ELO ledgers, Early-Bird cohort badges, and bookmarks mirrored across both domains via Arithmo-Core-SDK.',
 };
 
 export const RELEASE_NOTICES = [
@@ -916,17 +917,17 @@ export const RELEASE_NOTICES = [
     date: 'Dec 4, 2026',
     versionTag: 'V8.0 – V10.3',
     category: 'Feature Release',
-    windowTag: 'March 2027 Database & .com Cutover',
+    windowTag: 'March 2027 Database & World Cup',
     accent: 'emerald',
     signoff: 'Ratified by @rayaantasnim & @jaleeshabib',
-    title: 'Portal #13 Universal Archive, March 31 .com Cutover & Top 128 World Cup',
+    title: 'Portal #13 Universal Archive, Offline PWA & Top 128 Annual World Cup',
     summary:
-      'Announces March 2027 deployment of Arithmo Database (Portal #13), quota/PAYG Virtual Practice, Offline-First PWA (ChronoVault), and the March 31, 2027 Custom .com Domain Cutover alongside the 128 → 64 → 32 → 16 → 8 → Final 4 Annual World Cup.',
+      'Announces March 2027 deployment of Arithmo Database (Portal #13), quota/PAYG Virtual Practice, Offline-First PWA (ChronoVault), V10.3 AI Smart Mistake Deck, and the March 31, 2027 Top 128 Annual World Cup across our Day-1 Dual-Edge Custom .com + GitHub Pages network.',
     details: [
       'Arithmo Database (Portal #13): Post-embargo archive of all contests (including internal academy rounds) plus IMO/Putnam/RMM/BMO/BdMO sets, 100% free viewing & Virtual Practice.',
       'Offline-First PWA & Smart Mistake Deck: IndexedDB ChronoVault blackout resilience, T-15m push alerts, and 7-day spaced-repetition flashcards.',
-      'March 31, 2027 Grand Cutover: Seamless activation of custom .com domain while keeping all 14 arithmo-edge.github.io URLs permanently active.',
-      'Top 128 Annual World Cup: 128 → 64 → 32 → 16 → 8 → Final 4 knockout bracket awarding the Rotating Golden Crown & Top-8 printable certificates.',
+      'Dual-Edge Continuity: Built atop the custom .com domain + all 14 arithmo-edge.github.io portals live together since Day 1 (December 2026).',
+      'Top 128 Annual World Cup (March 31, 2027): 128 → 64 → 32 → 16 → 8 → Final 4 knockout bracket awarding the Rotating Golden Crown & Top-8 printable certificates.',
     ],
   },
 ];

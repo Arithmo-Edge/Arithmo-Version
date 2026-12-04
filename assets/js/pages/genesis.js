@@ -1,5 +1,5 @@
 import {
-  DOMAIN_CUTOVER,
+  DUAL_DOMAIN_ARCHITECTURE,
   EARLY_BIRD_COHORTS,
   EARLY_BIRD_RULE,
   LEGACY_MEDALS,
@@ -135,12 +135,12 @@ function renderGenesisMain() {
 
   return `
     <section class="ae-hero" aria-labelledby="genesis-hero-title">
-      <div class="ae-kicker">04. Early-Bird Genesis &amp; .com Cutover &middot; Anti-Squatting &amp; Legacy Governance</div>
-      <h1 id="genesis-hero-title" class="ae-hero-title">Early-Bird Cohorts, Legacy Medals &amp; March 2027 .com Cutover</h1>
+      <div class="ae-kicker">04. Early-Bird &amp; Dual-Domain &middot; Anti-Squatting &amp; Legacy Governance</div>
+      <h1 id="genesis-hero-title" class="ae-hero-title">Early-Bird Cohorts, Legacy Medals &amp; Day-1 Dual-Domain Architecture</h1>
       <p class="ae-hero-lead">
         Complete rules governing the First 500 User Cohorts, the strict 2&times;2 Anti-Squatting Activation Gate,
         the First 5 Founding Academies, GitHub-style &times;N Legacy Medals, +$2.00 Arithmo Wallet referrals, and
-        the March 31, 2027 custom .com production cutover.
+        the Dual-Edge Custom .com + GitHub Pages production architecture live from Day 1 (December 2026).
       </p>
     </section>
 
@@ -263,11 +263,11 @@ function renderGenesisMain() {
       </div>
     </section>
 
-    <section class="ae-section" aria-labelledby="referral-and-cutover">
+    <section class="ae-section" aria-labelledby="referral-and-dual-domain">
       ${renderSectionHeading(
-        'referral-and-cutover',
-        'Verified Referral Milestone & March 31, 2027 .com Cutover',
-        'Closed-loop Arithmo Wallet referral rewards and permanent dual-edge domain continuity across all 14 GitHub Pages portals.'
+        'referral-and-dual-domain',
+        'Verified Referral Milestone & Day-1 Dual-Edge Domain Architecture',
+        'Closed-loop Arithmo Wallet referral rewards and seamless Custom .com + 14 GitHub Pages continuity live from initial launch.'
       )}
       <div class="grid-2x2">
         <article id="referral-milestone" class="ae-card">
@@ -283,15 +283,15 @@ function renderGenesisMain() {
           </ul>
         </article>
 
-        <article id="domain-cutover" class="ae-card">
+        <article id="dual-domain-architecture" class="ae-card">
           <div class="ae-card-meta">
-            <span class="text-violet">Dual-Edge Continuity</span>
+            <span class="text-violet">Dual-Edge Custom .com + GitHub Pages</span>
             <span aria-hidden="true">&middot;</span>
-            <span class="mono-tabular">${escapeHtml(DOMAIN_CUTOVER.cutoverDate)}</span>
+            <span class="mono-tabular">${escapeHtml(DUAL_DOMAIN_ARCHITECTURE.launchStatus)}</span>
           </div>
-          <h3 class="ae-card-title">Custom .com Activation &amp; Zero Broken Bookmarks</h3>
-          <p class="ae-card-body">${escapeHtml(DOMAIN_CUTOVER.githubPagesPromise)}</p>
-          <p class="ae-card-body">${escapeHtml(DOMAIN_CUTOVER.productionSync)}</p>
+          <h3 class="ae-card-title">Custom .com Live from Day 1 &amp; Permanent GitHub Pages</h3>
+          <p class="ae-card-body">${escapeHtml(DUAL_DOMAIN_ARCHITECTURE.githubPagesPromise)}</p>
+          <p class="ae-card-body">${escapeHtml(DUAL_DOMAIN_ARCHITECTURE.productionSync)}</p>
         </article>
       </div>
     </section>
@@ -351,7 +351,7 @@ function wireGenesisSimulator() {
 
 mountPortalLayout({
   activeRouteId: 'genesis',
-  pageTitle: 'Early-Bird Genesis Cohorts, Legacy Medals & March 2027 .com Cutover | Arithmo-Edge',
+  pageTitle: 'Early-Bird Genesis Cohorts, Legacy Medals & Day-1 Dual-Domain Architecture | Arithmo-Edge',
   renderMain: renderGenesisMain,
 });
 

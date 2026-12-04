@@ -152,17 +152,17 @@ function renderHomeContent() {
       <h1 id="hero-heading" class="ae-hero-title">Ecosystem Roadmap &amp; Release Notice Portal</h1>
       <p class="ae-hero-lead">
         Canonical launch schedule from Phase 0 staging (Dec 4, 2026) through Series 1&ndash;5 decimal
-        releases, the December 21 BdMO Warm-Up, 42-Engine AI, PAYG Store, and the March 31, 2027 custom
-        .com production cutover &amp; Top 128 World Cup.
+        releases, Dual-Edge Custom .com + GitHub Pages availability live from Day 1 (Dec 2026),
+        the Dec 21 BdMO Warm-Up, 42-Engine AI, PAYG Store, and the March 31, 2027 Top 128 Annual World Cup.
       </p>
       <div class="ae-hero-meta">
         <span>Co-Founders: ${escapeHtml(PORTAL_META.cofounders[0].name)} (${escapeHtml(PORTAL_META.cofounders[0].handle)}) &amp; ${escapeHtml(PORTAL_META.cofounders[1].name)} (${escapeHtml(PORTAL_META.cofounders[1].handle)})</span>
         <span aria-hidden="true">&middot;</span>
-        <span>Staging: rayaantasnim.github.io/Arithmo-Version</span>
+        <span>Dual-Edge Portal: Custom .com &amp; GitHub Pages Live Dec 2026</span>
       </div>
       <div class="ae-hero-actions">
         <a href="${escapeHtml(resolveRoute('rollout/'))}" class="ae-btn-primary">Explore V0&ndash;V11 Rollout</a>
-        <a href="${escapeHtml(resolveRoute('genesis/'))}" class="ae-btn-secondary">Early-Bird &amp; .com Cutover Rules</a>
+        <a href="${escapeHtml(resolveRoute('genesis/'))}" class="ae-btn-secondary">Early-Bird &amp; Dual-Domain Rules</a>
       </div>
     </section>
 
@@ -170,7 +170,7 @@ function renderHomeContent() {
       ${renderSectionHeading(
         'live-countdowns',
         'Live Launch Countdowns',
-        'Synchronized countdowns to the December 21 BdMO Warm-Up (V2.0) and the March 31, 2027 canonical .com cutover (V10.3).'
+        'Synchronized countdowns to the December 21 BdMO Warm-Up (V2.0) and the March 31, 2027 Top 128 Annual World Cup & V10.3 Flagship Leap.'
       )}
       <div class="grid-2x2">
         ${countdownCardsHtml}
@@ -181,7 +181,7 @@ function renderHomeContent() {
       ${renderSectionHeading(
         'macro-rollout',
         '5-Series Macro Rollout Overview',
-        'Every Phase and Series from December 2026 foundation through March 2027 global championship cutover, structured in spacious 2x2 milestones.'
+        'Every Phase and Series from December 2026 Day-1 Dual-Edge launch through the March 2027 V10.3 World Cup Championship Finale, structured in spacious 2x2 milestones.'
       )}
       <div class="grid-2x2">
         ${seriesCardsHtml}

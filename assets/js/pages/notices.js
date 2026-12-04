@@ -19,7 +19,7 @@ const WINDOW_OPTIONS = [
   'Dec 2026 Genesis & BdMO',
   'Jan 2027 Forge & QPRT-4',
   'Feb 2027 AI, Academy & Mega',
-  'March 2027 Database & .com Cutover',
+  'March 2027 Database & World Cup',
 ];
 
 let filterState = {
