@@ -176,11 +176,43 @@ function setupScrollSpy() {
 
   const sections = Array.from(document.querySelectorAll('.ae-version-section'));
   const jumpLinks = Array.from(document.querySelectorAll('.ae-jump-link'));
+  const sidebar = document.querySelector('.ae-rollout-sidebar');
   if (!sections.length || !jumpLinks.length) return;
 
+  let currentActiveId = '';
+
   const setActiveJump = (id) => {
+    if (!id || id === currentActiveId) return;
+    currentActiveId = id;
+
+    let activeLink = null;
     for (const link of jumpLinks) {
-      link.classList.toggle('is-active', link.getAttribute('data-jump-target') === id);
+      const isMatch = link.getAttribute('data-jump-target') === id;
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'location');
+        activeLink = link;
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+
+    if (activeLink && sidebar && window.innerWidth >= 1024) {
+      const linkRect = activeLink.getBoundingClientRect();
+      const sideRect = sidebar.getBoundingClientRect();
+      const pad = 16;
+      if (linkRect.top < sideRect.top + pad || linkRect.bottom > sideRect.bottom - pad) {
+        const targetTop =
+          linkRect.top -
+          sideRect.top +
+          sidebar.scrollTop -
+          sidebar.clientHeight / 2 +
+          activeLink.offsetHeight / 2;
+        sidebar.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: 'smooth',
+        });
+      }
     }
   };
 
@@ -195,7 +227,7 @@ function setupScrollSpy() {
         }
       },
       {
-        rootMargin: '-18% 0px -65% 0px',
+        rootMargin: '-12% 0px -65% 0px',
         threshold: 0.01,
       }
     );

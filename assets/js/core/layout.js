@@ -88,18 +88,24 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
   const faviconHref = `${rootPath}assets/img/favicon.ico`;
   const activeRoute = NAV_ROUTES.find((r) => r.id === activeRouteId) || NAV_ROUTES[0];
 
+  const compactMenuLabels = {
+    home: '01. Home',
+    rollout: '02. Rollout Timeline',
+    notices: '03. Release Notices',
+    genesis: '04. Early-Bird & Cutover',
+    vision: '05. Vision & 8 Spin-Offs',
+  };
+
   const drawerLinksHtml = NAV_ROUTES.map((route) => {
     const isActive = route.id === activeRouteId;
     const href = resolveRoute(route.path);
     const displayPath = route.path ? `/${route.path}` : '/';
+    const compactLabel = compactMenuLabels[route.id] || route.label;
     return `
       <li>
         <a href="${escapeHtml(href)}" class="ae-drawer-link ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
-          <div class="ae-drawer-link-top">
-            <span class="ae-drawer-route-name">${escapeHtml(route.label)}</span>
-            <span class="ae-drawer-route-path">${escapeHtml(displayPath)}</span>
-          </div>
-          <span class="ae-drawer-route-desc">${escapeHtml(route.description)}</span>
+          <span class="ae-drawer-route-name">${escapeHtml(compactLabel)}</span>
+          <span class="ae-drawer-route-path">${escapeHtml(displayPath)}</span>
         </a>
       </li>
     `;
@@ -169,26 +175,21 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
             <span>Menu</span>
           </button>
         </div>
+
+        <nav
+          class="ae-nav-drawer"
+          id="ae-nav-drawer"
+          aria-label="Primary portal navigation"
+          aria-hidden="true"
+        >
+          <ul class="ae-drawer-list">
+            ${drawerLinksHtml}
+          </ul>
+        </nav>
       </div>
     </header>
 
     <div class="ae-nav-drawer-backdrop" id="ae-nav-backdrop" aria-hidden="true"></div>
-    <nav
-      class="ae-nav-drawer"
-      id="ae-nav-drawer"
-      aria-label="Primary portal navigation"
-      aria-hidden="true"
-    >
-      <div class="ae-drawer-header">
-        <span class="ae-drawer-title">Ecosystem Portal Directory (5 Routes)</span>
-        <button type="button" class="ae-drawer-close" id="ae-nav-close" aria-label="Close navigation menu">
-          &#10005;
-        </button>
-      </div>
-      <ul class="ae-drawer-list">
-        ${drawerLinksHtml}
-      </ul>
-    </nav>
 
     <div class="ae-modal-backdrop" id="ae-search-modal" role="dialog" aria-modal="true" aria-labelledby="ae-search-title">
       <div class="ae-modal-dialog">
@@ -282,9 +283,8 @@ function wireDrawerNavigation() {
   const toggler = document.getElementById('ae-nav-toggler');
   const drawer = document.getElementById('ae-nav-drawer');
   const backdrop = document.getElementById('ae-nav-backdrop');
-  const closeBtn = document.getElementById('ae-nav-close');
 
-  if (!toggler || !drawer || !backdrop || !closeBtn) return;
+  if (!toggler || !drawer || !backdrop) return;
 
   const setDrawerOpen = (open) => {
     drawer.classList.toggle('is-open', open);
@@ -292,7 +292,10 @@ function wireDrawerNavigation() {
     toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (open) {
-      closeBtn.focus();
+      const targetLink = drawer.querySelector('.ae-drawer-link.is-active') || drawer.querySelector('.ae-drawer-link');
+      if (targetLink instanceof HTMLElement) {
+        targetLink.focus();
+      }
     }
   };
 
@@ -301,12 +304,23 @@ function wireDrawerNavigation() {
     setDrawerOpen(!currentlyOpen);
   });
 
-  closeBtn.addEventListener('click', () => {
-    setDrawerOpen(false);
-    toggler.focus();
+  backdrop.addEventListener('click', () => setDrawerOpen(false));
+
+  drawer.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a.ae-drawer-link') : null;
+    if (link) {
+      setDrawerOpen(false);
+    }
   });
 
-  backdrop.addEventListener('click', () => setDrawerOpen(false));
+  document.addEventListener('click', (event) => {
+    if (!drawer.classList.contains('is-open')) return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (!drawer.contains(target) && !toggler.contains(target)) {
+      setDrawerOpen(false);
+    }
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
