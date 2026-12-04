@@ -100,12 +100,14 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
     const isActive = route.id === activeRouteId;
     const href = resolveRoute(route.path);
     const displayPath = route.path ? `/${route.path}` : '/';
-    const compactLabel = compactMenuLabels[route.id] || route.label;
     return `
       <li>
         <a href="${escapeHtml(href)}" class="ae-drawer-link ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
-          <span class="ae-drawer-route-name">${escapeHtml(compactLabel)}</span>
-          <span class="ae-drawer-route-path">${escapeHtml(displayPath)}</span>
+          <span class="ae-drawer-route-main">
+            <span class="ae-drawer-route-name">${escapeHtml(route.label)}</span>
+            <span class="ae-drawer-route-path">${escapeHtml(displayPath)}</span>
+          </span>
+          <span class="ae-drawer-route-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </li>
     `;
@@ -179,35 +181,45 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
             <span>Menu</span>
           </button>
         </div>
-
-        <nav
-          class="ae-nav-drawer"
-          id="ae-nav-drawer"
-          aria-label="Primary portal navigation"
-          aria-hidden="true"
-        >
-          <div class="ae-drawer-search-wrap">
-            <button
-              type="button"
-              class="ae-drawer-search-btn"
-              id="ae-drawer-open-search"
-              aria-label="Search releases and versions (Ctrl+K)"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <span>Search Releases &amp; Versions</span>
-            </button>
-          </div>
-          <ul class="ae-drawer-list">
-            ${drawerLinksHtml}
-          </ul>
-        </nav>
       </div>
     </header>
 
     <div class="ae-nav-drawer-backdrop" id="ae-nav-backdrop" aria-hidden="true"></div>
+
+    <nav
+      class="ae-nav-drawer"
+      id="ae-nav-drawer"
+      aria-label="Primary portal navigation"
+      aria-hidden="true"
+    >
+      <div class="ae-drawer-header">
+        <span class="ae-drawer-title">PORTAL NAVIGATION</span>
+        <button
+          type="button"
+          class="ae-drawer-close"
+          id="ae-drawer-close"
+          aria-label="Close portal navigation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="ae-drawer-search-wrap">
+        <button
+          type="button"
+          class="ae-drawer-search-btn"
+          id="ae-drawer-open-search"
+          aria-label="Search releases and versions (Ctrl+K)"
+        >
+          <span aria-hidden="true">&#128269;</span>
+          <span>Search Releases &amp; Versions</span>
+        </button>
+      </div>
+
+      <ul class="ae-drawer-list">
+        ${drawerLinksHtml}
+      </ul>
+    </nav>
 
     <div class="ae-modal-backdrop" id="ae-search-modal" role="dialog" aria-modal="true" aria-labelledby="ae-search-title">
       <div class="ae-modal-dialog">
@@ -323,24 +335,9 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
   wireCardSpotlight();
 
   const footerSearchBtn = document.getElementById('ae-footer-open-search');
-  const drawerSearchBtn = document.getElementById('ae-drawer-open-search');
   const headerSearchBtn = document.getElementById('ae-open-search');
   if (footerSearchBtn && headerSearchBtn) {
     footerSearchBtn.addEventListener('click', () => {
-      headerSearchBtn.click();
-    });
-  }
-  if (drawerSearchBtn && headerSearchBtn) {
-    drawerSearchBtn.addEventListener('click', () => {
-      const toggler = document.getElementById('ae-nav-toggler');
-      const drawer = document.getElementById('ae-nav-drawer');
-      const backdrop = document.getElementById('ae-nav-backdrop');
-      if (drawer && backdrop && toggler) {
-        drawer.classList.remove('is-open');
-        backdrop.classList.remove('is-open');
-        toggler.setAttribute('aria-expanded', 'false');
-        drawer.setAttribute('aria-hidden', 'true');
-      }
       headerSearchBtn.click();
     });
   }
@@ -361,12 +358,17 @@ function wireDrawerNavigation() {
   const toggler = document.getElementById('ae-nav-toggler');
   const drawer = document.getElementById('ae-nav-drawer');
   const backdrop = document.getElementById('ae-nav-backdrop');
+  const closeBtn = document.getElementById('ae-drawer-close');
+  const drawerSearchBtn = document.getElementById('ae-drawer-open-search');
+  const headerSearchBtn = document.getElementById('ae-open-search');
 
   if (!toggler || !drawer || !backdrop) return;
 
   const setDrawerOpen = (open) => {
     drawer.classList.toggle('is-open', open);
     backdrop.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('ae-drawer-open', open);
+    document.body.classList.toggle('ae-drawer-open', open);
     toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (open) {
@@ -381,6 +383,20 @@ function wireDrawerNavigation() {
     const currentlyOpen = drawer.classList.contains('is-open');
     setDrawerOpen(!currentlyOpen);
   });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      setDrawerOpen(false);
+      toggler.focus();
+    });
+  }
+
+  if (drawerSearchBtn && headerSearchBtn) {
+    drawerSearchBtn.addEventListener('click', () => {
+      setDrawerOpen(false);
+      headerSearchBtn.click();
+    });
+  }
 
   backdrop.addEventListener('click', () => setDrawerOpen(false));
 
