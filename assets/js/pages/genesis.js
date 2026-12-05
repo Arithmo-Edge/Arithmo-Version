@@ -32,7 +32,7 @@ function evaluateCohortEligibility(rank, ratedContests, solves1, solves2) {
       rewardText:
         'First 500 cohort slots (#01–#500) are reserved for the earliest 500 qualifying @handles. Standard accounts remain 100% Free Forever across all core Olympiad arenas and can still earn Pioneer, BdMO, Gauntlet, and Referral rewards.',
       details: [
-        'Core Olympiad Arenas (#01–#05) remain 100% Free Forever.',
+        'Mixed Olympiad (#05) & sequential Arenas (#01–#04) remain 100% Free Forever.',
         'Eligible for Pioneer Contestant, Harbinger Champion, BdMO Vanguard, and Gauntlet Pioneer medals.',
         'Eligible for +$2.00 Arithmo Wallet credit via the 3-friend Verified Referral Milestone.',
       ],

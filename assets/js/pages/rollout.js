@@ -9,11 +9,11 @@ let activeSeriesFilter = 'all';
 let scrollObserver = null;
 
 const SERIES_FILTER_OPTIONS = [
-  { id: 'all', label: 'All Releases (Phase 0 – V11.0+ · 19 Versions)' },
+  { id: 'all', label: 'All Releases (Phase 0 – V11.0+ · 20 Versions)' },
   { id: 'phase-0', label: 'Phase 0 (Dec 4 – Dec 15, 2026)' },
-  { id: 'series-1', label: 'Series 1 · V1.0–V1.3 (Dec 16 – Dec 20, 2026)' },
-  { id: 'series-2', label: 'Series 2 · V2.0–V2.2 (Dec 21 – Dec 31, 2026)' },
-  { id: 'series-3', label: 'Series 3 · V3.0–V3.2 (Jan 2027)' },
+  { id: 'series-1', label: 'Series 1 · V1.0–V1.4 (Dec 16–19 General+Mixed · Dec 20 Expert+Forge)' },
+  { id: 'series-2', label: 'Series 2 · V2.0–V2.2 (Dec 21 – Dec 31, 2026 · BdMO & Seasonal Mixed)' },
+  { id: 'series-3', label: 'Series 3 · V3.0–V3.2 (Jan – Mar 2027 · #01–#04 Unlock & QPRT-4)' },
   { id: 'series-4', label: 'Series 4 · V4.0–V7.0 (Feb 2027)' },
   { id: 'series-5', label: 'Series 5 · V8.0–V10.3 (March 2027 World Cup & PWA)' },
   { id: 'horizon', label: 'Horizon · V11.0+ (Post-March 2027)' },
@@ -131,12 +131,12 @@ function renderRolloutMain() {
 
   return `
     <section class="ae-hero" aria-labelledby="rollout-hero-title">
-      <div class="ae-kicker">02. Rollout Timeline &middot; Phase 0 through V11.0+ &middot; 19 Standalone Releases</div>
+      <div class="ae-kicker">02. Rollout Timeline &middot; Phase 0 through V11.0+ &middot; 20 Standalone Releases</div>
       <h1 id="rollout-hero-title" class="ae-hero-title">Decimal Rollout Timeline (Dec 2026 &ndash; March 2027)</h1>
       <p class="ae-hero-lead">
-        Dedicated standalone release specification for every decimal version from Phase 0 (Dec 4, 2026)
-        and Day-1 Dual-Edge Custom .com + GitHub Pages launch through V10.3 Top 128 Annual World Cup
-        &amp; Flagship Leap (March 31, 2027) and V11.0+ 8 Autonomous Spin-Offs.
+        Staged release specification enforcing 70/30 Arena ELO (Seed 60 / Track #16 Seed 300): Dec 16&ndash;19
+        Pure General + Mixed Olympiad (#05), Dec 20 Expert Mode (TRK-10) + Arithmo Forge (#10), Dec 21&ndash;31
+        BdMO &amp; Seasonal Mixed contests, Mid-Jan&ndash;Mar sequential unlock of Arenas #01&ndash;#04, and the March 31 World Cup.
       </p>
     </section>
 

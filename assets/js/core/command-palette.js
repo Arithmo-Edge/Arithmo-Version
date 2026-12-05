@@ -1,6 +1,7 @@
 import {
   EARLY_BIRD_COHORTS,
   EARLY_BIRD_RULE,
+  ELO_ARCHITECTURE,
   LEGACY_MEDALS,
   NAV_ROUTES,
   PORTAL_MAP_14,
@@ -47,8 +48,9 @@ function getTypeAccentClass(accent) {
 /**
  * Builds the global searchable index covering:
  * - All 5 extensionless portal routes
- * - All 19 decimal releases (Phase 0, V1.0–V10.3, V11.0+)
+ * - All 20 decimal releases (Phase 0, V1.0–V10.3, V11.0+)
  * - All 8 Official Release Notices (NOTICE-2026-01 to NOTICE-2026-08)
+ * - 70/30 Arena ELO Formula & Track Seed Baselines
  * - Early-Bird 2x2 Anti-Squatting rule, 4 Cohorts & Legacy Medals
  * - All 8 Autonomous Spin-Off verticals & 14 Federated Portals
  */
@@ -87,6 +89,15 @@ export function buildCommandPaletteIndex() {
       keywords: `${notice.code} ${notice.title} ${notice.category} ${notice.windowTag} ${notice.versionTag} ${notice.summary} ${notice.details.join(' ')} ${notice.signoff}`.toLowerCase(),
     });
   }
+
+  items.push({
+    type: 'ELO Formula & Seeds',
+    accent: 'cyan',
+    title: ELO_ARCHITECTURE.formula,
+    subtitle: `General Seed ${ELO_ARCHITECTURE.generalSeed} · Expert Seed ${ELO_ARCHITECTURE.expertSeed} · Core Arena Seed ${ELO_ARCHITECTURE.arenaAverageSeed} · Track #16 Seed ${ELO_ARCHITECTURE.overallAllRounderSeed} · Track #17 Seed ${ELO_ARCHITECTURE.championshipBackendSeed}`,
+    href: resolveRoute('#portal-governance'),
+    keywords: `70/30 arena elo formula seed 60 seed 300 seed 200 seed 0 seed 500 trk-01 trk-05 trk-10 trk-11 trk-15 trk-16 trk-17`.toLowerCase(),
+  });
 
   items.push({
     type: 'Governance Rule',

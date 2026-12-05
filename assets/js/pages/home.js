@@ -1,6 +1,7 @@
 import {
   COUNTDOWNS,
   EARLY_BIRD_RULE,
+  ELO_ARCHITECTURE,
   PORTAL_META,
   RELEASE_NOTICES,
   RELEASES,
@@ -144,6 +145,13 @@ function renderHomeContent() {
     return `<option value="${idx}">${escapeHtml(rel.version)} &mdash; ${escapeHtml(rel.title)} (${escapeHtml(rel.window)})</option>`;
   }).join('');
 
+  const eloTracksHtml = ELO_ARCHITECTURE.tracks
+    .map(
+      (trk) =>
+        `<li><strong>${escapeHtml(trk.range)} (Seed ${escapeHtml(trk.seed)}):</strong> ${escapeHtml(trk.label)} &mdash; ${escapeHtml(trk.note)}</li>`
+    )
+    .join('');
+
   const latestNotice = RELEASE_NOTICES[0];
 
   return `
@@ -151,14 +159,14 @@ function renderHomeContent() {
       <div class="ae-kicker">Arithmo-Edge &middot; Powered by ${escapeHtml(PORTAL_META.poweredBy)} &middot; Official Release Ledger</div>
       <h1 id="hero-heading" class="ae-hero-title">Ecosystem Roadmap &amp; Release Notice Portal</h1>
       <p class="ae-hero-lead">
-        Canonical launch schedule from Phase 0 staging (Dec 4, 2026) through Series 1&ndash;5 decimal
-        releases, Dual-Edge Custom .com + GitHub Pages availability live from Day 1 (Dec 2026),
-        the Dec 21 BdMO Warm-Up, 42-Engine AI, PAYG Store, and the March 31, 2027 Top 128 Annual World Cup.
+        Canonical staged rollout from Phase 0 (Dec 4, 2026) to Dec 16&ndash;19 Pure General + Mixed Olympiad (#05),
+        Dec 20 Expert Mode (TRK-10) + Arithmo Forge (#10), Dec 21&ndash;22 BdMO Special Warm-Up, Mid-Jan&ndash;Mar
+        2-month sequential unlock of Arenas #01&ndash;#04, and the March 31, 2027 Top 128 Annual World Cup.
       </p>
       <div class="ae-hero-meta">
         <span>Co-Founders: ${escapeHtml(PORTAL_META.cofounders[0].name)} (${escapeHtml(PORTAL_META.cofounders[0].handle)}) &amp; ${escapeHtml(PORTAL_META.cofounders[1].name)} (${escapeHtml(PORTAL_META.cofounders[1].handle)})</span>
         <span aria-hidden="true">&middot;</span>
-        <span>Dual-Edge Portal: Custom .com &amp; GitHub Pages Live Dec 2026</span>
+        <span>70/30 Arena ELO (Seed 60 &middot; Track #16 Seed 300) &middot; Dual-Edge Live Dec 2026</span>
       </div>
       <div class="ae-hero-actions">
         <a href="${escapeHtml(resolveRoute('rollout/'))}" class="ae-btn-primary">Explore V0&ndash;V11 Rollout</a>
@@ -170,7 +178,7 @@ function renderHomeContent() {
       ${renderSectionHeading(
         'live-countdowns',
         'Live Launch Countdowns',
-        'Synchronized countdowns to the December 21 BdMO Warm-Up (V2.0) and the March 31, 2027 Top 128 Annual World Cup & V10.3 Flagship Leap.'
+        'Synchronized countdowns to the December 21 BdMO Special Warm-Up (V2.0) and the March 31, 2027 Top 128 Annual World Cup & V10.3 Flagship Leap.'
       )}
       <div class="grid-2x2">
         ${countdownCardsHtml}
@@ -180,8 +188,8 @@ function renderHomeContent() {
     <section class="ae-section" aria-labelledby="macro-rollout">
       ${renderSectionHeading(
         'macro-rollout',
-        '5-Series Macro Rollout Overview',
-        'Every Phase and Series from December 2026 Day-1 Dual-Edge launch through the March 2027 V10.3 World Cup Championship Finale, structured in spacious 2x2 milestones.'
+        '5-Series Staged Rollout Overview',
+        'Staged progression from Dec 16–19 Pure General + Mixed #05 and Dec 20 Expert + Forge #10 through Mid-Jan–Mar sequential Arenas #01–#04 and the March 31 World Cup Finale.'
       )}
       <div class="grid-2x2">
         ${seriesCardsHtml}
@@ -212,10 +220,49 @@ function renderHomeContent() {
     <section class="ae-section" aria-labelledby="portal-governance">
       ${renderSectionHeading(
         'portal-governance',
-        'Portal Status & Early-Bird Governance',
-        'Key operational commitments governing the First 500 cohorts and official release bulletins.'
+        '70/30 ELO Architecture, Portal Status & Governance',
+        'Canonical weighted ELO seeds, staged subject arena cadence, First 500 cohort rules, and official release bulletins.'
       )}
       <div class="grid-2x2">
+        <article class="ae-card">
+          <div class="ae-card-meta">
+            <span class="text-cyan">Canonical 70/30 Formula</span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="mono-tabular">Seed 60 / Track #16 Seed 300</span>
+          </div>
+          <h3 class="ae-card-title">${escapeHtml(ELO_ARCHITECTURE.formula)}</h3>
+          <p class="ae-card-body">
+            General Tracks start at Seed 200 and Expert Tracks at Seed 0, yielding a Core Arena baseline of
+            (0.70 &times; 0) + (0.30 &times; 200) = 60 across TRK-11&ndash;15 and 5 &times; 60 = 300 for Track #16 Overall All-Rounder.
+          </p>
+          <ul class="ae-card-list">
+            ${eloTracksHtml}
+          </ul>
+        </article>
+
+        <article class="ae-card">
+          <div class="ae-card-meta">
+            <span class="text-violet">Staged Portal Unlock</span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="mono-tabular">Dec 2026 &ndash; Mar 2027</span>
+          </div>
+          <h3 class="ae-card-title">December Mixed/Seasonal &amp; Sequential #01&ndash;#04</h3>
+          <p class="ae-card-body">
+            December 2026 runs Mixed Olympiad (#05) &amp; custom seasonal contests exclusively while single-domain arenas unlock sequentially starting Mid-January 2027.
+          </p>
+          <ul class="ae-card-list">
+            <li><strong>Dec 16&ndash;19 (V1.0&ndash;V1.3):</strong> Core #00 + Mixed #05 General Only (TRK-05, Seed 200), Duels, 12 Bots &amp; Standings #07.</li>
+            <li><strong>Dec 20 (V1.4):</strong> Expert Mode (TRK-10, Seed 0) activating 70/30 Arena ELO + Arithmo Forge (#10).</li>
+            <li><strong>Dec 21&ndash;31 (V2.0&ndash;V2.2):</strong> BdMO Special Warm-Up (TRK-17 Seed 500) &amp; Mixed/Seasonal contests only.</li>
+            <li><strong>Mid-Jan &ndash; Mar 2027 (V3.1):</strong> #01 Number Theory &rarr; #02 Algebra &rarr; #03 Geometry &rarr; #04 Combinatorics sequential 2-month unlock.</li>
+          </ul>
+          <div>
+            <a href="${escapeHtml(resolveRoute('vision/#portal-map'))}" class="text-cyan" style="font-size: 0.88rem; font-weight: 600;">
+              Inspect all 14 portal status badges &rarr;
+            </a>
+          </div>
+        </article>
+
         <article class="ae-card">
           <div class="ae-card-meta">
             <span class="text-emerald">Early-Bird Activation Mandate</span>

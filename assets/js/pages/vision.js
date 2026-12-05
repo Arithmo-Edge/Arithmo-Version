@@ -230,7 +230,7 @@ function renderVisionMain() {
       ${renderSectionHeading(
         'portal-map',
         'Complete 14-Portal Federated Matrix (Portal #00 to Portal #13)',
-        'Filter across all 14 specialized micro-frontends hosted on Free Forever GitHub Pages and unified via Arithmo-Core-SDK.'
+        'Filter across all 14 specialized micro-frontends (#00 & #05 Day-1 Dec 16, #10 Forge Dec 20, #01–#04 sequential Mid-Jan–Mar 2027) unified via Arithmo-Core-SDK.'
       )}
 
       <div class="ae-notice-filter-grid" style="margin-top: 0; margin-bottom: 24px;">

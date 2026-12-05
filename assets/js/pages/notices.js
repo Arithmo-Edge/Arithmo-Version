@@ -17,7 +17,7 @@ const CATEGORY_OPTIONS = [
 const WINDOW_OPTIONS = [
   'All Windows',
   'Dec 2026 Genesis & BdMO',
-  'Jan 2027 Forge & QPRT-4',
+  'Dec 20 Forge & Jan–Mar Domains',
   'Feb 2027 AI, Academy & Mega',
   'March 2027 Database & World Cup',
 ];
