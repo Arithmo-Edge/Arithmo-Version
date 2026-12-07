@@ -3,13 +3,13 @@
 # Arithmo-Edge: Ecosystem Roadmap & Release Notice Portal
 
 
-**Canonical Staging Portal:** [https://rayaantasnim.github.io/Arithmo-Version/](https://rayaantasnim.github.io/Arithmo-Version/) · **Source Repository:** [rayaantasnim/Arithmo-Version](https://github.com/rayaantasnim/Arithmo-Version) · **Day-1 Dual-Edge:** Custom `.com` + 14 GitHub Pages Portals (Live Dec 2026)  
+**Canonical Staging Portal:** [https://release.arithmoedge.com/version/](https://release.arithmoedge.com/version/) · **Source Repository:** [rayaantasnim/Arithmo-Version](https://github.com/rayaantasnim/Arithmo-Version) · **Day-1 Dual-Edge:** Custom `.com` + 14 GitHub Pages Portals (Live Dec 2026)  
 **Powered by Olympiad Edge** · Co-Founded by **Rayaan Tasnim** (`@rayaantasnim`) & **Jalees Habib** (`@jaleeshabib`)
 
-[![Portal Status](https://img.shields.io/badge/Portal_Status-Phase_0_Active-00f0ff?style=flat-square&labelColor=050814)](https://rayaantasnim.github.io/Arithmo-Version/)
-[![Rollout Window](https://img.shields.io/badge/Decimal_Rollout-Dec_2026_%E2%80%93_Mar_2027-8b5cf6?style=flat-square&labelColor=050814)](https://rayaantasnim.github.io/Arithmo-Version/rollout/)
-[![Release Notices](https://img.shields.io/badge/Official_Bulletins-8_Ratified_Notices-10b981?style=flat-square&labelColor=050814)](https://rayaantasnim.github.io/Arithmo-Version/notices/)
-[![Student Arenas](https://img.shields.io/badge/Core_Student_Arenas-100%25_Free_Forever-f59e0b?style=flat-square&labelColor=050814)](https://rayaantasnim.github.io/Arithmo-Version/vision/)
+[![Portal Status](https://img.shields.io/badge/Portal_Status-Phase_0_Active-00f0ff?style=flat-square&labelColor=050814)](https://release.arithmoedge.com/version/)
+[![Rollout Window](https://img.shields.io/badge/Decimal_Rollout-Dec_2026_%E2%80%93_Mar_2027-8b5cf6?style=flat-square&labelColor=050814)](https://release.arithmoedge.com/version/rollout/)
+[![Release Notices](https://img.shields.io/badge/Official_Bulletins-8_Ratified_Notices-10b981?style=flat-square&labelColor=050814)](https://release.arithmoedge.com/version/notices/)
+[![Student Arenas](https://img.shields.io/badge/Core_Student_Arenas-100%25_Free_Forever-f59e0b?style=flat-square&labelColor=050814)](https://release.arithmoedge.com/version/vision/)
 
 </div>
 
@@ -19,11 +19,11 @@
 
 | Route | Title | Canonical Live URL |
 | :--- | :--- | :--- |
-| **01. Home** | Master Roadmap Overview & Live Launch Countdowns | [`https://rayaantasnim.github.io/Arithmo-Version/`](https://rayaantasnim.github.io/Arithmo-Version/) |
-| **02. Rollout Timeline** | Section-by-Section Decimal Releases (`Phase 0` – `V11.0+`) | [`https://rayaantasnim.github.io/Arithmo-Version/rollout/`](https://rayaantasnim.github.io/Arithmo-Version/rollout/) |
-| **03. Release Notices** | Sovereign Changelog & Official Rulebook Bulletins (`NOTICE-2026-01` – `08`) | [`https://rayaantasnim.github.io/Arithmo-Version/notices/`](https://rayaantasnim.github.io/Arithmo-Version/notices/) |
-| **04. Early-Bird & Dual-Domain** | First 500 Activation Rules (`2×2` Gate), Legacy Medals & Day-1 Dual-Domain Architecture | [`https://rayaantasnim.github.io/Arithmo-Version/genesis/`](https://rayaantasnim.github.io/Arithmo-Version/genesis/) |
-| **05. Vision & Spin-Offs** | Year-1 Zero-Burn Economics, 20-Year Holding Group & 14-Portal Matrix | [`https://rayaantasnim.github.io/Arithmo-Version/vision/`](https://rayaantasnim.github.io/Arithmo-Version/vision/) |
+| **01. Home** | Master Roadmap Overview & Live Launch Countdowns | [`https://release.arithmoedge.com/version/`](https://release.arithmoedge.com/version/) |
+| **02. Rollout Timeline** | Section-by-Section Decimal Releases (`Phase 0` – `V11.0+`) | [`https://release.arithmoedge.com/version/rollout/`](https://release.arithmoedge.com/version/rollout/) |
+| **03. Release Notices** | Sovereign Changelog & Official Rulebook Bulletins (`NOTICE-2026-01` – `08`) | [`https://release.arithmoedge.com/version/notices/`](https://release.arithmoedge.com/version/notices/) |
+| **04. Early-Bird & Dual-Domain** | First 500 Activation Rules (`2×2` Gate), Legacy Medals & Day-1 Dual-Domain Architecture | [`https://release.arithmoedge.com/version/genesis/`](https://release.arithmoedge.com/version/genesis/) |
+| **05. Vision & Spin-Offs** | Year-1 Zero-Burn Economics, 20-Year Holding Group & 14-Portal Matrix | [`https://release.arithmoedge.com/version/vision/`](https://release.arithmoedge.com/version/vision/) |
 
 ---
 

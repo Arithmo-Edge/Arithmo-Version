@@ -291,12 +291,12 @@ export function mountPortalLayout({ activeRouteId, pageTitle, renderMain }) {
                 </a>
               </li>
               <li>
-                <a href="https://arithmo-edge.github.io/Contest-Portal/" target="_blank" rel="noopener noreferrer">
+                <a href="https://release.arithmoedge.com/contest/" target="_blank" rel="noopener noreferrer">
                   Contest Mechanisms &amp; Forge Rulebook
                 </a>
               </li>
               <li>
-                <a href="https://rayaantasnim.github.io/Arithmo-Edge/" target="_blank" rel="noopener noreferrer">
+                <a href="https://release.arithmoedge.com/" target="_blank" rel="noopener noreferrer">
                   Master Showcase (Arithmo-Edge)
                 </a>
               </li>

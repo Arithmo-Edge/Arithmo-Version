@@ -8,7 +8,7 @@ export const PORTAL_META = {
   shortBrand: 'Arithmo-Edge',
   portalTitle: 'Arithmo-Edge: Ecosystem Roadmap & Release Notice Portal',
   poweredBy: 'Olympiad Edge',
-  liveBaseUrl: 'https://rayaantasnim.github.io/Arithmo-Version/',
+  liveBaseUrl: 'https://release.arithmoedge.com/version/',
   repoUrl: 'https://github.com/rayaantasnim/Arithmo-Version',
   repoSlug: 'rayaantasnim/Arithmo-Version',
   canonicalCustomDomain: 'arithmo-edge.com',
